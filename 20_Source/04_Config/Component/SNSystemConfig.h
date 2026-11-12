@@ -156,6 +156,9 @@ public:
 	// GUIボタン反転時間()
 	static constexpr Int32 GUIButtonPushTime = 100;
 
+	// ボタンアニメーションインターバル(ms)
+	static constexpr Int32 GUIButtonIconAnimeInterval = 500;
+
 
 	/////////////////////////////////////////////////////////////////
 	// ワールド関連

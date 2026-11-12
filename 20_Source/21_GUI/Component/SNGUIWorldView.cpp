@@ -282,8 +282,8 @@ Void SNGUIWorldView::OnDraw()
 	if (VisibleMiniMap)
 	{
 		// ミニマップ描画
-		dst_rect.Width = MiniMapSize.Width;
-		dst_rect.Height = MiniMapSize.Height;
+		dst_rect.Width = SNGUIDef::MiniMapSize.Width;
+		dst_rect.Height = SNGUIDef::MiniMapSize.Height;
 		dst_rect.PointX = MiniMapPos.X;
 		dst_rect.PointY = MiniMapPos.Y;
 
@@ -299,8 +299,8 @@ Void SNGUIWorldView::OnDraw()
 
 		src_rect.PointX = MiniMapFramePos.X;
 		src_rect.PointY = MiniMapFramePos.Y;
-		src_rect.Width = MiniMapSize.Width;
-		src_rect.Height = MiniMapSize.Height;
+		src_rect.Width = SNGUIDef::MiniMapSize.Width;
+		src_rect.Height = SNGUIDef::MiniMapSize.Height;
 
 		// ミニマップのフレーム描画
 		SNGraphicsDevice::DrawImage(&dst_rect, gui_bmp, &src_rect, SNAlphaMax);
@@ -311,10 +311,10 @@ Void SNGUIWorldView::OnDraw()
 		cos = SNMath::GetCos(time);
 		sin = -1 * SNMath::GetSin(time);
 
-		src_rect.PointX = TimeIconPos[SNWorld::GetTimeZone()].X;
-		src_rect.PointY = TimeIconPos[SNWorld::GetTimeZone()].Y;
-		src_rect.Width = TimeIconSize.Width;
-		src_rect.Height = TimeIconSize.Height;
+		src_rect.PointX = SNGUIDef::TimeIconPos[SNWorld::GetTimeZone()].X;
+		src_rect.PointY = SNGUIDef::TimeIconPos[SNWorld::GetTimeZone()].Y;
+		src_rect.Width = SNGUIDef::TimeIconSize.Width;
+		src_rect.Height = SNGUIDef::TimeIconSize.Height;
 
 		dst_rect.Width = src_rect.Width;
 		dst_rect.Height = src_rect.Height;
@@ -469,6 +469,12 @@ Void SNGUIWorldView::DrawNearbyObject(SNWNearbyObject* obj, SNPoint* draw_base)
 		break;
 	case SNWNearbyObjectTypeActiveObject:
 		DrawNearbyObjectActiveObject(obj, draw_base);
+		break;
+	case SNWNearbyObjectTypeStaticObject:
+
+		break;
+	case SNWNearbyObjectTypeTempObject:
+
 		break;
 	case SNWNearbyObjectTypeFocus:
 		DrawNearbyObjectFocus(obj, draw_base);
@@ -792,6 +798,8 @@ Float32 SNGUIWorldView::JudgeFrontTransparent(SNWNearbyObject* obj, SNRect* dst_
 	switch (obj->Type)
 	{
 	case SNWNearbyObjectTypeActiveObject:
+	case SNWNearbyObjectTypeStaticObject:
+	case SNWNearbyObjectTypeTempObject:
 		target_z = ((SNWObjectBase*)obj->UserData)->RefInfo()->Pos.Z;
 		break;
 	default:

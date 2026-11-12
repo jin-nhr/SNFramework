@@ -118,6 +118,7 @@
     <ClInclude Include="..\20_Source\20_Application\FrameworkApp\03_SysApp\SNSysAppConfig.h" />
     <ClInclude Include="..\20_Source\20_Application\FrameworkApp\03_SysApp\SNSysAppError.h" />
     <ClInclude Include="..\20_Source\20_Application\FrameworkApp\03_SysApp\SNSysAppIdle.h" />
+    <ClInclude Include="..\20_Source\20_Application\FrameworkApp\03_SysApp\SNSysAppKeyMapping.h" />
     <ClInclude Include="..\20_Source\20_Application\FrameworkApp\03_SysApp\SNSysAppLoading.h" />
     <ClInclude Include="..\20_Source\20_Application\FrameworkApp\03_SysApp\SNSysAppTitle.h" />
     <ClInclude Include="..\20_Source\20_Application\FrameworkApp\03_SysApp\SNSysAppPreClose.h" />
@@ -238,6 +239,7 @@
     <ClCompile Include="..\20_Source\20_Application\FrameworkApp\03_SysApp\SNSysAppConfig.cpp" />
     <ClCompile Include="..\20_Source\20_Application\FrameworkApp\03_SysApp\SNSysAppError.cpp" />
     <ClCompile Include="..\20_Source\20_Application\FrameworkApp\03_SysApp\SNSysAppIdle.cpp" />
+    <ClCompile Include="..\20_Source\20_Application\FrameworkApp\03_SysApp\SNSysAppKeyMapping.cpp" />
     <ClCompile Include="..\20_Source\20_Application\FrameworkApp\03_SysApp\SNSysAppLoading.cpp" />
     <ClCompile Include="..\20_Source\20_Application\FrameworkApp\03_SysApp\SNSysAppTitle.cpp" />
     <ClCompile Include="..\20_Source\20_Application\FrameworkApp\03_SysApp\SNSysAppPreClose.cpp" />

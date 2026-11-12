@@ -62,6 +62,13 @@ Boolean SNSysAppIdle::OnInternalEvent()
 		ret = true;
 	}
 
+	else if (SNEvent::InternalEvent[SNEventResultDspKeyMap])
+	{
+		TransCode = SNTransitionCode1;
+
+		ret = true;
+	}
+
 	return ret;
 }
 

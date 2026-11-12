@@ -20,6 +20,8 @@ enum SNWNearbyObjectType
 	SNWNearbyObjectTypeUnknown,
 	SNWNearbyObjectTypeObjectShadow,	// オブジェクトの影
 	SNWNearbyObjectTypeActiveObject,	// 動的オブジェクト
+	SNWNearbyObjectTypeStaticObject,	// 静的オブジェクト
+	SNWNearbyObjectTypeTempObject,		// 一時オブジェクト
 	SNWNearbyObjectTypeGround,			// 地形
 	SNWNearbyObjectTypeFocus,			// フォーカス
 	SNWNearbyObjectTypeNum

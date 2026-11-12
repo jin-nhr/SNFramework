@@ -3,6 +3,7 @@
 #include "SNScene.h"
 #include "SNBitmap.h"
 #include "SNWNearbySpace.h"
+#include "SNGUIDef.h"
 
 // ワールドビュー
 class SNGUIWorldView : public SNScene
@@ -49,32 +50,20 @@ public:
 		0,
 	};
 
-	static constexpr SNSize MiniMapSize = { 128, 80 };
 	static constexpr SNPoint MiniMapPos = { 816, 16 };
 	static constexpr Float32 MiniMapScale = 0.125f;
 
 	static constexpr SNPoint MiniMapFramePos = { 96, 48 };
-
-	static constexpr SNPoint TimeIconPos[SNWTimeZoneNum] =
-	{
-		{112, 128},
-		{128, 128},
-		{144, 128},
-		{ 96, 128 }
-	};
-
-	static constexpr SNSize TimeIconSize = { 16, 16 };
-
 	static constexpr SNPoint TimeIconDrawPos =
 	{
-		MiniMapSize.Width,
-		MiniMapSize.Height
+		SNGUIDef::MiniMapSize.Width,
+		SNGUIDef::MiniMapSize.Height
 	};
 
 	static constexpr SNPoint TimeIconDrawPosCenter =
 	{
-		MiniMapPos.X + MiniMapSize.Width / 2,
-		MiniMapPos.Y + MiniMapSize.Height / 2
+		MiniMapPos.X + SNGUIDef::MiniMapSize.Width / 2,
+		MiniMapPos.Y + SNGUIDef::MiniMapSize.Height / 2
 	};
 
 public:

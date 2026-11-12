@@ -117,58 +117,83 @@ public:
 	enum SNMapchipCode
 	{
 		SNMapchipBlank,
-		SNMapchipGreen,
-		SNMapchipLightGreen,
-		SNMapchipDeepGreen,
-		SNMapchipSakura,
-		SNMapchipIchou,
-		SNMapchipKaede,
-		SNMapchipDeadLeaf,
-		SNMapchipSea,
-		SNMapchipDeepSea,
-		SNMapchipMagma,
-		SNMapchipPoisonSwamp,
-		SNMapchipDirt,
-		SNMapchipRedDirt,
-		SNMapchipBlackDirt,
-		SNMapchipSand,
-		SNMapchipSnow,
-		SNMapchipStone,
-		SNMapchipRedBrick1,
-		SNMapchipRedBrick2,
-		SNMapchipWhiteBrick1,
-		SNMapchipWhiteBrick2,
-		SNMapchipLight,
-		SNMapchipNum
+		SNMapchipNum = 70
 	};
 
 	// マップチップデータ
 	static constexpr SNMapchipData Data[SNMapchipNum] =
 	{
-		//	[0]		[1]		[2]		[3]		Visible	Collision	Light	Shadow	MoveScale	JumpScale	FallScale	
-		{	0x0000,	0x0000,	0x0000,	0x0000,	false,	false,		false,	false,	0.10f,		0.0f,		1.0f,		},		// Blank
-		{	0x0020,	0x0020,	0x0020,	0x0020,	true,	true,		false,	true,	0.30f,		1.0f,		0.0f,		},		// Green
-		{	0x0021,	0x0021,	0x0021,	0x0021,	true,	true,		false,	true,	0.30f,		1.0f,		0.0f,		},		// LightGreen
-		{	0x0022,	0x0022,	0x0022,	0x0022,	true,	true,		false,	true,	0.30f,		1.0f,		0.0f,		},		// DeepGreen
-		{	0x0023,	0x0023,	0x0023,	0x0023,	true,	true,		false,	true,	0.30f,		1.0f,		0.0f,		},		// Sakura
-		{	0x0024,	0x0024,	0x0024,	0x0024,	true,	true,		false,	true,	0.30f,		1.0f,		0.0f,		},		// Ishou
-		{	0x0025,	0x0025,	0x0025,	0x0025,	true,	true,		false,	true,	0.30f,		1.0f,		0.0f,		},		// Kaede
-		{	0x0026,	0x0026,	0x0026,	0x0026,	true,	true,		false,	true,	0.30f,		1.0f,		0.0f,		},		// DeadLeaf
-		{	0x0030,	0x0031,	0x0032,	0x0033,	true,	false,		false,	true,	0.20f,		0.4f,		0.2f,		},		// Sea
-		{	0x0034,	0x0035,	0x0036,	0x0037,	true,	false,		false,	true,	0.20f,		0.4f,		0.2f,		},		// DeepSea
-		{	0x0038,	0x0039,	0x003A,	0x003B,	true,	false,		false,	true,	0.20f,		0.4f,		0.2f,		},		// Magma
-		{	0x003C,	0x003D,	0x003E,	0x003F,	true,	false,		false,	true,	0.20f,		0.4f,		0.2f,		},		// PoisonSwamp
-		{	0x0040,	0x0040,	0x0040,	0x0040,	true,	true,		false,	true,	0.30f,		1.0f,		0.0f,		},		// Dirt
-		{	0x0041,	0x0041,	0x0041,	0x0041,	true,	true,		false,	true,	0.30f,		1.0f,		0.0f,		},		// RedDirt
-		{	0x0042,	0x0042,	0x0042,	0x0042,	true,	true,		false,	true,	0.30f,		1.0f,		0.0f,		},		// BlackDirt
-		{	0x0043,	0x0043,	0x0043,	0x0043,	true,	true,		false,	true,	0.30f,		1.0f,		0.0f,		},		// Sand
-		{	0x0044,	0x0044,	0x0044,	0x0044,	true,	true,		false,	true,	0.30f,		1.0f,		0.0f,		},		// Snow
-		{	0x0045,	0x0045,	0x0045,	0x0045,	true,	true,		false,	true,	0.30f,		1.0f,		0.0f,		},		// Stone
-		{	0x0050,	0x0050,	0x0050,	0x0050,	true,	true,		false,	true,	0.30f,		1.0f,		0.0f,		},		// RedBrick1
-		{	0x0051,	0x0051,	0x0051,	0x0051,	true,	true,		false,	true,	0.30f,		1.0f,		0.0f,		},		// RedBrick2
-		{	0x0052,	0x0052,	0x0052,	0x0052,	true,	true,		false,	true,	0.30f,		1.0f,		0.0f,		},		// WhiteBrick1
-		{	0x0053,	0x0053,	0x0053,	0x0053,	true,	true,		false,	true,	0.30f,		1.0f,		0.0f,		},		// WhiteBrick2
-		{	0x0060,	0x0060,	0x0060,	0x0060,	true,	true,		true,	false,	0.30f,		1.0f,		0.0f,		},		// Light
+{0x0000,0x0000,0x0000,0x0000,false,false,false,false,0.10f,0.00f,1.00f}, // Blank
+{0x0020,0x0020,0x0020,0x0020,true,true,false,true,0.30f,1.00f,0.00f}, // 草原1
+{0x0021,0x0021,0x0021,0x0021,true,true,false,true,0.30f,1.00f,0.00f}, // 草原2
+{0x0022,0x0022,0x0022,0x0022,true,true,false,true,0.30f,1.00f,0.00f}, // 地面
+{0x0023,0x0023,0x0023,0x0023,true,true,false,true,0.25f,0.90f,0.00f}, // 雪原
+{0x0024,0x0024,0x0024,0x0024,true,true,false,true,0.25f,0.90f,0.00f}, // 湿地
+{0x0025,0x0025,0x0025,0x0025,true,true,false,true,0.25f,0.90f,0.00f}, // 砂地
+{0x0026,0x0026,0x0026,0x0026,true,true,false,true,0.30f,1.00f,0.00f}, // 石材ブロック
+{0x0027,0x0027,0x0027,0x0027,true,true,false,true,0.30f,1.00f,0.00f}, // 木材ブロック
+{0x0028,0x0028,0x0028,0x0028,true,true,false,true,0.30f,1.00f,0.00f}, // 石垣白
+{0x0029,0x0029,0x0029,0x0029,true,true,false,true,0.30f,1.00f,0.00f}, // 石垣赤
+{0x002A,0x002A,0x002A,0x002A,true,true,false,true,0.30f,1.00f,0.00f}, // 原木縦
+{0x002B,0x002B,0x002B,0x002B,true,true,false,true,0.30f,1.00f,0.00f}, // 原木右
+{0x002C,0x002C,0x002C,0x002C,true,true,false,true,0.30f,1.00f,0.00f}, // 原木左
+{0x002D,0x002D,0x002D,0x002D,true,true,false,true,0.25f,0.90f,0.00f}, // 葉
+{0x002E,0x002E,0x002E,0x002E,true,true,false,true,0.25f,0.90f,0.00f}, // 花
+{0x002F,0x002F,0x002F,0x002F,true,true,false,true,0.25f,0.90f,0.00f}, // 桜
+{0x0030,0x0031,0x0032,0x0033,true,false,false,true,0.20f,0.40f,0.20f}, // 海
+{0x0034,0x0035,0x0036,0x0037,true,false,false,true,0.20f,0.40f,0.20f}, // 深海
+{0x0038,0x0039,0x003A,0x003B,true,false,false,true,0.20f,0.40f,0.20f}, // マグマ
+{0x003C,0x003D,0x003E,0x003F,true,false,false,true,0.20f,0.40f,0.20f}, // 毒沼
+{0x0040,0x0040,0x0040,0x0040,true,true,false,true,0.30f,1.00f,0.00f}, // レンガ白
+{0x0041,0x0041,0x0041,0x0041,true,true,false,true,0.30f,1.00f,0.00f}, // レンガ茶
+{0x0042,0x0042,0x0042,0x0042,true,true,false,true,0.30f,1.00f,0.00f}, // レンガ赤
+{0x0043,0x0043,0x0043,0x0043,true,true,false,true,0.30f,1.00f,0.00f}, // レンガ青
+{0x0044,0x0044,0x0044,0x0044,true,true,false,true,0.30f,1.00f,0.00f}, // レンガ黒
+{0x0045,0x0045,0x0045,0x0045,true,true,false,true,0.30f,1.00f,0.00f}, // 木材ブロック横
+{0x0046,0x0046,0x0046,0x0046,true,true,false,true,0.30f,1.00f,0.00f}, // 木材ブロック縦
+{0x0047,0x0047,0x0047,0x0047,true,true,false,true,0.30f,1.00f,0.00f}, // 飾り石柱
+{0x0048,0x0048,0x0048,0x0048,true,true,false,true,0.30f,1.00f,0.00f}, // クリスタル
+{0x0049,0x0049,0x0049,0x0049,true,true,false,false,0.30f,1.00f,0.00f}, // ガラス左
+{0x004A,0x004A,0x004A,0x004A,true,true,false,false,0.30f,1.00f,0.00f}, // ガラス右
+{0x004B,0x004B,0x004B,0x004B,true,true,false,true,0.30f,1.00f,0.00f}, // 石
+{0x004C,0x004C,0x004C,0x004C,true,true,false,true,0.30f,1.00f,0.00f}, // 看板：宿
+{0x004D,0x004D,0x004D,0x004D,true,true,false,true,0.30f,1.00f,0.00f}, // 看板：武具
+{0x004E,0x004E,0x004E,0x004E,true,true,false,true,0.30f,1.00f,0.00f}, // 看板：酒場
+{0x004F,0x004F,0x004F,0x004F,true,true,false,true,0.30f,1.00f,0.00f}, // 看板：道具
+{0x0050,0x0050,0x0050,0x0050,true,true,false,true,0.30f,1.00f,0.00f}, // 布白
+{0x0051,0x0051,0x0051,0x0051,true,true,false,true,0.30f,1.00f,0.00f}, // 布ベージュ
+{0x0052,0x0052,0x0052,0x0052,true,true,false,true,0.30f,1.00f,0.00f}, // 布黒
+{0x0053,0x0053,0x0053,0x0053,true,true,false,true,0.30f,1.00f,0.00f}, // 布茶
+{0x0060,0x0061,0x0060,0x0062,true,false,true,false,0.30f,1.00f,0.00f}, // ライト
+{0x0063,0x0064,0x0063,0x0065,true,false,true,false,0.10f,0.00f,1.00f}, // 炎
+{0x0070,0x0070,0x0070,0x0070,true,true,false,true,0.30f,1.00f,0.00f}, // 絨毯赤左上
+{0x0071,0x0071,0x0071,0x0071,true,true,false,true,0.30f,1.00f,0.00f}, // 絨毯赤左
+{0x0072,0x0072,0x0072,0x0072,true,true,false,true,0.30f,1.00f,0.00f}, // 絨毯赤左下
+{0x0080,0x0080,0x0080,0x0080,true,true,false,true,0.30f,1.00f,0.00f}, // 絨毯赤上
+{0x0081,0x0081,0x0081,0x0081,true,true,false,true,0.30f,1.00f,0.00f}, // 絨毯赤中央
+{0x0082,0x0082,0x0082,0x0082,true,true,false,true,0.30f,1.00f,0.00f}, // 絨毯赤下
+{0x0090,0x0090,0x0090,0x0090,true,true,false,true,0.30f,1.00f,0.00f}, // 絨毯赤右上
+{0x0091,0x0091,0x0091,0x0091,true,true,false,true,0.30f,1.00f,0.00f}, // 絨毯赤右
+{0x0092,0x0092,0x0092,0x0092,true,true,false,true,0.30f,1.00f,0.00f}, // 絨毯赤右下
+{0x0073,0x0073,0x0073,0x0073,true,true,false,true,0.30f,1.00f,0.00f}, // 棚左
+{0x0076,0x0076,0x0076,0x0076,true,true,false,true,0.30f,1.00f,0.00f}, // 棚右
+{0x0083,0x0083,0x0083,0x0083,true,true,false,true,0.30f,1.00f,0.00f}, // 本棚左
+{0x0086,0x0086,0x0086,0x0086,true,true,false,true,0.30f,1.00f,0.00f}, // 本棚右
+{0x0093,0x0093,0x0093,0x0093,true,true,false,true,0.30f,1.00f,0.00f}, // 引き出し左
+{0x0096,0x0096,0x0096,0x0096,true,true,false,true,0.30f,1.00f,0.00f}, // 引き出し右
+{0x0074,0x0074,0x0074,0x0074,true,true,false,true,0.30f,1.00f,0.00f}, // 長棚左左
+{0x0084,0x0084,0x0084,0x0084,true,true,false,true,0.30f,1.00f,0.00f}, // 長棚左中央
+{0x0094,0x0094,0x0094,0x0094,true,true,false,true,0.30f,1.00f,0.00f}, // 長棚左右
+{0x0077,0x0077,0x0077,0x0077,true,true,false,true,0.30f,1.00f,0.00f}, // 長棚右左
+{0x0087,0x0087,0x0087,0x0087,true,true,false,true,0.30f,1.00f,0.00f}, // 長棚右中央
+{0x0097,0x0097,0x0097,0x0097,true,true,false,true,0.30f,1.00f,0.00f}, // 長棚右右
+{0x0075,0x0075,0x0075,0x0075,true,true,false,true,0.30f,1.00f,0.00f}, // チェスト左左
+{0x0085,0x0085,0x0085,0x0085,true,true,false,true,0.30f,1.00f,0.00f}, // チェスト左中央
+{0x0095,0x0095,0x0095,0x0095,true,true,false,true,0.30f,1.00f,0.00f}, // チェスト左右
+{0x0078,0x0078,0x0078,0x0078,true,true,false,true,0.30f,1.00f,0.00f}, // チェスト左左
+{0x0088,0x0088,0x0088,0x0088,true,true,false,true,0.30f,1.00f,0.00f}, // チェスト左中央
+{0x0098,0x0098,0x0098,0x0098,true,true,false,true,0.30f,1.00f,0.00f}, // チェスト左右
+
 	};
 		
 			

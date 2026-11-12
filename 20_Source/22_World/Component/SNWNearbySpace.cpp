@@ -330,6 +330,8 @@ Void SNWNearbySpace::UpdateObjectDist2()
 		{
 		// オブジェクトの場合は座標更新も行う
 		case SNWNearbyObjectTypeActiveObject:
+		case SNWNearbyObjectTypeStaticObject:
+		case SNWNearbyObjectTypeTempObject:
 			obj = (SNWObjectBase*)obj_ptr->UserData;
 			ref_pos = obj->RefInfo()->Pos;
 			ref_pos.X -= BasePos.X;

@@ -61,6 +61,8 @@ public:
 	static constexpr String JumpPlus = (String)L"+";
 	static constexpr String JumpMinus = (String)L"-";
 
+	static constexpr String KeyMapGuide = (String)L"‚»‚¤‚³‚¹‚Â‚ß‚¢";
+
 
 
 };

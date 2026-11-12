@@ -199,4 +199,82 @@ public:
 	};
 
 	////////////////////////////////////////////////////////////////////////////////
+	// ミニマップ関連
+	static constexpr SNSize MiniMapSize = { 128, 80 };
+	static constexpr SNPoint MiniMapFramePos = { 96, 48 };
+	static constexpr SNPoint TimeIconPos[SNWTimeZoneNum] =
+	{
+		{112, 128},
+		{128, 128},
+		{144, 128},
+		{ 96, 128 }
+	};
+	static constexpr SNSize TimeIconSize = { 16, 16 };
+
+
+
+	////////////////////////////////////////////////////////////////////////////////
+	// ボタンアイコン
+
+	enum ButtonIconID
+	{
+		ButtonIconDirOff,
+		ButtonIconSelOff,
+		ButtonIconStOff,
+		ButtonIconABXYOff,
+		ButtonIconLPadOff,
+		ButtonIconRPadOff,
+		ButtonIconLOff,
+		ButtonIconROff,
+		ButtonIconDirVOn,
+		ButtonIconDirHOn,
+		ButtonIconSelOn,
+		ButtonIconStOn,
+		ButtonIconAOn,
+		ButtonIconBOn,
+		ButtonIconXOn,
+		ButtonIconYOn,
+		ButtonIconLPadOn,
+		ButtonIconRPadOn,
+		ButtonIconLPadDirOn,
+		ButtonIconRPadDirVOn,
+		ButtonIconL1On,
+		ButtonIconL2On,
+		ButtonIconR1On,
+		ButtonIconR2On,
+		ButtonIconNum,
+	};
+
+	static constexpr SNPoint ButtonIconPos[ButtonIconNum] =
+	{
+		{ 96,  0, },	// dir off
+		{ 112,  0, },	// sel off
+		{ 128,  0, },	// st off
+		{ 144,  0, },	// abxy off
+		{ 160,  0, },	// L pad off
+		{ 176,  0, },	// R pad off
+		{ 192,  0, },	// L off
+		{ 208,  0, },	// R off
+		{ 96,  16, },	// dir v on
+		{ 96,  32, },	// dir h on
+		{ 112, 16, },	// sel on
+		{ 128, 16, },	// st on
+		{ 144, 32, },	// a on
+		{ 128, 32, },	// b on
+		{ 144, 16, },	// x on
+		{ 112, 32, },	// y on
+		{ 160, 16, },	// l pad on
+		{ 176, 16, },	// r pad on
+		{ 160, 32, },	// l pad dir on
+		{ 176, 32, },	// r pad dir v on
+		{ 192, 16, },	// L1 on
+		{ 192, 32, },	// L2 on
+		{ 208, 16, },	// R1 on
+		{ 208, 32, },	// R2 on
+	};
+
+	static constexpr SNSize ButtonIconSize = { 16, 16 };
+
+
+	////////////////////////////////////////////////////////////////////////////////
 };

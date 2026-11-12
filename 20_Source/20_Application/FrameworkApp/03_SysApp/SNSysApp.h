@@ -8,6 +8,7 @@
 #include "SNSysAppPreClose.h"
 #include "SNSysAppConfig.h"
 #include "SNSysAppTitle.h"
+#include "SNSysAppKeyMapping.h"
 
 // システムアプリ状態制御
 
@@ -24,5 +25,6 @@ public:
 	SNSysAppPreClose PreClose;
 	SNSysAppConfig Config;
 	SNSysAppIdle Idle;
+	SNSysAppKeyMapping KeyMap;
 };
 

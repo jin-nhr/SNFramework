@@ -47,6 +47,7 @@ enum SNEventResult
     SNEventResultWorldRestart,          // ワールド再開
     SNEventResultDspPreClose,           // 終了確認表示
     SNEventResultDspConfig,             // システム設定表示
+    SNEventResultDspKeyMap,             // 操作説明表示
     SNEventResultDspCreationMenu,       // マップ作成メニュー表示
     SNEventResultMenuMapCreate,         // メニュー - マップ作成
     SNEventResultMenuTestPlay,          // メニュー - テストプレイ
