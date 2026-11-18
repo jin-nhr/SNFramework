@@ -714,38 +714,64 @@ Void SNGUIWorldView::DrawActiveObject(SNWNearbyObject* obj, UInt16 code, SNWorld
 	SNPoint pos;
 	SNWorldPos* segment = &obj->Segment;
 	Float32 segment_offset = SNWObjectchip::Data[code].ImgSize.Height - (segment->Z + 1) * SegmentHeight;
+	Int32 size_h = (Int32)SNWObjectchip::Data[code].SizeH;
+	Int32 size_v = (Int32)SNWObjectchip::Data[code].SizeV;
 	SNRect src_rect;
 	SNRect dst_rect;
 	Float32 a_gain = 0.0f;
 
-	// チップ側の矩形取得
-	SNWObjectchip::CodeToRect(code, obj_dir, act_state, anm_step, &src_rect);
+	// 一番手前のセグメントを描画対象とする
+	if ((segment->X == size_h - 1) && (segment->Y == size_h - 1))
+	{
+		// チップ側の矩形取得
+		SNWObjectchip::CodeToRect(code, obj_dir, act_state, anm_step, &src_rect);
 
-	// チップの描画先座標計算
-	CalcObjectchipDrawPos(obj, draw_base, &pos);
+		// チップの描画先座標計算
+		CalcObjectchipDrawPos(obj, draw_base, &pos);
 
-	src_rect.PointY = (Int32)(src_rect.PointY + segment_offset);
-	src_rect.Height = (Int32)SegmentHeight;
+		
+		// 一番高所のセグメントは残りの高さを描画対象にする
+		if (segment->Z == size_v - 1)
+		{
+			src_rect.Height = (Int32)(segment_offset + SegmentHeight);
 
-	dst_rect.PointX = pos.X 
-		+ SNMapchip::MapchipBottomCenterOffset.X
-		- SNWObjectchip::Data[code].imgCenterOffset.X;
-	dst_rect.PointY = (Int32)(pos.Y
-		+ SNMapchip::MapchipBottomCenterOffset.Y
-		- SNWObjectchip::Data[code].imgCenterOffset.Y
-		+ segment_offset);
-	dst_rect.Width = src_rect.Width;
-	dst_rect.Height = src_rect.Height;
+			dst_rect.PointX = pos.X
+				+ SNMapchip::MapchipBottomCenterOffset.X
+				- SNWObjectchip::Data[code].imgCenterOffset.X;
+			dst_rect.PointY = (Int32)(pos.Y
+				+ SNMapchip::MapchipBottomCenterOffset.Y
+				- SNWObjectchip::Data[code].imgCenterOffset.Y);
+			dst_rect.Width = src_rect.Width;
+			dst_rect.Height = src_rect.Height;
 
-	// 手前ブロック透過h判定
-	a_gain = JudgeFrontTransparent(obj, &dst_rect);
+		}
+		else
+		{
+			src_rect.PointY = (Int32)(src_rect.PointY + segment_offset);
+			src_rect.Height = (Int32)SegmentHeight;
 
-	// チップ本体を描画
-	SNGraphicsDevice::DrawImage(
-		&dst_rect,
-		SNGraphicsResManager::GetResource(SNWObjectchip::ObjectchipResource),
-		&src_rect,
-		(UInt8)(SNAlphaMax * a_gain));
+			dst_rect.PointX = pos.X
+				+ SNMapchip::MapchipBottomCenterOffset.X
+				- SNWObjectchip::Data[code].imgCenterOffset.X;
+			dst_rect.PointY = (Int32)(pos.Y
+				+ SNMapchip::MapchipBottomCenterOffset.Y
+				- SNWObjectchip::Data[code].imgCenterOffset.Y
+				+ segment_offset);
+			dst_rect.Width = src_rect.Width;
+			dst_rect.Height = src_rect.Height;
+
+		}
+
+		// 手前ブロック透過h判定
+		a_gain = JudgeFrontTransparent(obj, &dst_rect);
+
+		// チップ本体を描画
+		SNGraphicsDevice::DrawImage(
+			&dst_rect,
+			SNGraphicsResManager::GetResource(SNWObjectchip::ObjectchipResource),
+			&src_rect,
+			(UInt8)(SNAlphaMax * a_gain));
+	}
 
 	return;
 }

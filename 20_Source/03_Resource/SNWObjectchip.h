@@ -73,7 +73,7 @@ public:
 			0, 0, 0, 1, 1, 2, 2, 2, 3,
 
 			// Size
-			1, 4,
+			1, 3,
 
 			// Ability
 			// gravity, fly
@@ -172,7 +172,7 @@ public:
 			0, 0, 0, 1, 1, 2, 2, 2, 3,
 
 			// Size
-			1, 2,
+			1, 1,
 
 			// Ability
 			// gravity, fly
@@ -271,7 +271,7 @@ public:
 			0, 0, 0, 1, 1, 2, 2, 2, 3,
 
 			// Size
-			1, 2,
+			1, 1,
 
 			// Ability
 			// gravity, fly
@@ -370,7 +370,7 @@ public:
 			0, 0, 0, 1, 1, 2, 2, 2, 3,
 
 			// Size
-			1, 3,
+			1, 1,
 
 			// Ability
 			// gravity, fly
