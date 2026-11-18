@@ -12,7 +12,7 @@ public:
 	enum SNGUIWorldViewFrontTransparentType
 	{
 		SNGUIWorldViewFrontTransparentTypeOff,
-		SNGUIWorldViewFrontTransparentTypeNum = 7,
+		SNGUIWorldViewFrontTransparentTypeNum = 5,
 	};
 
 	static constexpr UInt8 TimeZoneAlpha = 40;
@@ -31,9 +31,7 @@ public:
 	static constexpr Float32 FrontTransAlpha[SNGUIWorldViewFrontTransparentTypeNum] =
 	{
 		1.00f,
-		0.20f,
-		0.20f,
-		0.20f,
+		0.00f,
 		0.00f,
 		0.00f,
 		0.00f,
@@ -44,9 +42,7 @@ public:
 		4,
 		4,
 		2,
-		0,
-		4,
-		2,
+		1,
 		0,
 	};
 
