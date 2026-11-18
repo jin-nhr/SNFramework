@@ -726,7 +726,6 @@ enum SNWorldGroundBorderDir
     SNWorldGroundBorderDirL,
     SNWorldGroundBorderDirLB,
     SNWorldGroundBorderDirRB,
-    SNWorldGroundBorderDirT,
     SNWorldGroundBorderSideR,
     SNWorldGroundBorderSideL,
     SNWorldGroundBorderBottom,

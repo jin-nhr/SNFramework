@@ -535,6 +535,7 @@ Void SNWorld::RegisterNearbyEffectGround(UInt32 id, SNWNearbyObject* obj_ptr)
 				effect_flg |= (exist_l || (GlobalLight != SNWorldDirSW) ? 0 : SNWNearbyEffectGroundBitGShadowLHigh);
 
 				effect_flg |= (exist_top ? 0 : SNWNearbyEffectGroundBitPShadowTUL);
+				effect_flg |= (exist_top ? 0 : SNWNearbyEffectGroundBitPShadowTUR);
 			}
 			if (ps_rt)
 			{
@@ -543,6 +544,7 @@ Void SNWorld::RegisterNearbyEffectGround(UInt32 id, SNWNearbyObject* obj_ptr)
 				effect_flg |= (exist_r || (GlobalLight != SNWorldDirSE) ? 0 : SNWNearbyEffectGroundBitGShadowRHigh);
 
 				effect_flg |= (exist_top ? 0 : SNWNearbyEffectGroundBitPShadowTUR);
+				effect_flg |= (exist_top ? 0 : SNWNearbyEffectGroundBitPShadowTBR);
 			}
 			if (ps_lb)
 			{
@@ -550,6 +552,7 @@ Void SNWorld::RegisterNearbyEffectGround(UInt32 id, SNWNearbyObject* obj_ptr)
 				effect_flg |= (exist_l || (GlobalLight != SNWorldDirSW) ? 0 : SNWNearbyEffectGroundBitGShadowLHigh);
 
 				effect_flg |= (exist_top ? 0 : SNWNearbyEffectGroundBitPShadowTBL);
+				effect_flg |= (exist_top ? 0 : SNWNearbyEffectGroundBitPShadowTUL);
 			}
 			if (ps_rb)
 			{
@@ -557,6 +560,7 @@ Void SNWorld::RegisterNearbyEffectGround(UInt32 id, SNWNearbyObject* obj_ptr)
 				effect_flg |= (exist_r || (GlobalLight != SNWorldDirSE) ? 0 : SNWNearbyEffectGroundBitGShadowRHigh);
 
 				effect_flg |= (exist_top ? 0 : SNWNearbyEffectGroundBitPShadowTBR);
+				effect_flg |= (exist_top ? 0 : SNWNearbyEffectGroundBitPShadowTBL);
 			}
 		}
 	}
