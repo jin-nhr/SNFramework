@@ -152,7 +152,7 @@ public:
 
 			// Speed (blk/sec) ※ 1フレームでの移動距離は1blk上限とする (60fpsなら16.6くらい)
 			3.0f,			// Walk
-			10.0f,			// Jump
+			8.0f,			// Jump
 			1.0f,			// Flying
 			1.0f			// Swimming
 		},
@@ -251,7 +251,7 @@ public:
 
 			// Speed (blk/sec) ※ 1フレームでの移動距離は1blk上限とする (60fpsなら16.6くらい)
 			2.0f,			// Walk
-			10.0f,			// Jump
+			8.0f,			// Jump
 			1.0f,			// Flying
 			1.0f			// Swimming
 		},
@@ -449,7 +449,7 @@ public:
 
 			// Speed (blk/sec) ※ 1フレームでの移動距離は1blk上限とする (60fpsなら16.6くらい)
 			3.0f,			// Walk
-			10.0f,			// Jump
+			8.0f,			// Jump
 			1.0f,			// Flying
 			1.0f			// Swimming
 		},
