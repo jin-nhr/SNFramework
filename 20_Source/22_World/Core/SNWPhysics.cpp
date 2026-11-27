@@ -227,7 +227,8 @@ Void SNWPhysics::UpdateObjectPos(SNWObjectInfo* info)
 		{
 			obj_tmp = obj_info;
 
-			if (obj_tmp.Speed.Z == 0)
+			// ƒWƒƒƒ“ƒv’† or Fall’†‚Íœ‚­
+			if ((obj_tmp.Speed.Z == 0) && (obj_tmp.State != SNWObjectStateJump) && (obj_tmp.State != SNWObjectStateFall))
 			{
 				obj_tmp.Pos.Z += 1;
 				col = ColTest(&obj_tmp);
