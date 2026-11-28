@@ -163,7 +163,8 @@ Void SNWPhysics::UpdateObjectSpeed(SNWObjectInfo* info)
 // オブジェクトの座標更新
 Void SNWPhysics::UpdateObjectPos(SNWObjectInfo* info)
 {
-	SNWorldPos pos;
+	SNWorldPos pos_from;
+	SNWorldPos pos_to;
 	Int32 from_x;
 	Int32 from_y;
 	Int32 from_z;
@@ -171,9 +172,13 @@ Void SNWPhysics::UpdateObjectPos(SNWObjectInfo* info)
 	Int32 to_y;
 	Int32 to_z;
 
-	Int32 dx;
-	Int32 dy;
-	Int32 dz;
+	Float32 dx;
+	Float32 dy;
+	Float32 dz;
+
+	Float32 dx_abs;
+	Float32 dy_abs;
+	Float32 dz_abs;
 
 	SNWObjectInfo obj_info = *info;
 	Boolean col = false;
@@ -184,16 +189,16 @@ Void SNWPhysics::UpdateObjectPos(SNWObjectInfo* info)
 	SNWObjectInfo obj_z;
 
 	// 移動前の周辺空間座標計算
-	pos =
+	pos_from =
 	{
 		obj_info.Pos.X - Space->GetBasePos()->X,
 		obj_info.Pos.Y - Space->GetBasePos()->Y,
 		obj_info.Pos.Z - Space->GetBasePos()->Z
 	};
 
-	from_x = SNMath::FloorToInt(pos.X);
-	from_y = SNMath::FloorToInt(pos.Y);
-	from_z = SNMath::FloorToInt(pos.Z);
+	from_x = SNMath::FloorToInt(pos_from.X);
+	from_y = SNMath::FloorToInt(pos_from.Y);
+	from_z = SNMath::FloorToInt(pos_from.Z);
 
 	// 座標更新
 	obj_info.Pos.X += obj_info.Speed.X;
@@ -201,20 +206,24 @@ Void SNWPhysics::UpdateObjectPos(SNWObjectInfo* info)
 	obj_info.Pos.Z += obj_info.Speed.Z;
 
 	// 移動後の周辺空間座標計算
-	pos =
+	pos_to =
 	{
 		obj_info.Pos.X - Space->GetBasePos()->X,
 		obj_info.Pos.Y - Space->GetBasePos()->Y,
 		obj_info.Pos.Z - Space->GetBasePos()->Z
 	};
 
-	to_x = SNMath::FloorToInt(pos.X);
-	to_y = SNMath::FloorToInt(pos.Y);
-	to_z = SNMath::FloorToInt(pos.Z);
+	to_x = SNMath::FloorToInt(pos_to.X);
+	to_y = SNMath::FloorToInt(pos_to.Y);
+	to_z = SNMath::FloorToInt(pos_to.Z);
 
-	dx = to_x - from_x;
-	dy = to_y - from_y;
-	dz = to_z - from_z;
+	dx = pos_to.X - pos_from.X;
+	dy = pos_to.Y - pos_from.Y;
+	dz = pos_to.Z - pos_from.Z;
+
+	dx_abs = SNMath::AbsF(dx);
+	dy_abs = SNMath::AbsF(dy);
+	dz_abs = SNMath::AbsF(dz);
 
 	// 移動先の侵入可否判定
 	col = ColTest(&obj_info);
@@ -223,7 +232,7 @@ Void SNWPhysics::UpdateObjectPos(SNWObjectInfo* info)
 	if (col)
 	{
 		// 自動1段登りテスト
-		if (dz == 0)
+		if (dz_abs < SNMinSpeed)
 		{
 			obj_tmp = obj_info;
 
@@ -240,7 +249,7 @@ Void SNWPhysics::UpdateObjectPos(SNWObjectInfo* info)
 		}
 
 		// X軸テスト
-		if (col && (dx != 0))
+		if (col && (dx_abs >= SNMinSpeed))
 		{
 			obj_x = obj_info;
 
@@ -265,7 +274,7 @@ Void SNWPhysics::UpdateObjectPos(SNWObjectInfo* info)
 		}
 
 		// Y軸テスト
-		if (col && (dy != 0))
+		if (col && (dy_abs >= SNMinSpeed))
 		{
 			obj_y = obj_info;
 
@@ -290,7 +299,7 @@ Void SNWPhysics::UpdateObjectPos(SNWObjectInfo* info)
 		}
 
 		// X, Y軸テスト
-		if (col && (dx != 0) && (dy != 0))
+		if (col && (dx_abs >= SNMinSpeed) && (dy_abs >= SNMinSpeed))
 		{
 			obj_tmp = obj_info;
 
@@ -308,7 +317,7 @@ Void SNWPhysics::UpdateObjectPos(SNWObjectInfo* info)
 		}
 
 		// Z軸テスト
-		if (col && (dz != 0))
+		if (col && (dz_abs >= SNMinSpeed))
 		{
 			obj_z = obj_info;
 
@@ -332,7 +341,7 @@ Void SNWPhysics::UpdateObjectPos(SNWObjectInfo* info)
 		}
 
 		// X, Z軸テスト
-		if (col && (dx != 0) && (dz != 0))
+		if (col && (dx_abs >= SNMinSpeed) && (dz_abs >= SNMinSpeed))
 		{
 			obj_tmp = obj_info;
 
@@ -351,7 +360,7 @@ Void SNWPhysics::UpdateObjectPos(SNWObjectInfo* info)
 		}
 
 		// Y, Z軸テスト
-		if (col && (dy != 0) && (dz != 0))
+		if (col && (dy_abs >= SNMinSpeed) && (dz_abs >= SNMinSpeed))
 		{
 			obj_tmp = obj_info;
 
@@ -370,7 +379,7 @@ Void SNWPhysics::UpdateObjectPos(SNWObjectInfo* info)
 		}
 
 		// X, Y, Z軸テスト
-		if (col && (dx != 0) && (dy != 0) && (dz != 0))
+		if (col && (dx_abs >= SNMinSpeed) && (dy >= SNMinSpeed) && (dz_abs >= SNMinSpeed))
 		{
 			obj_tmp = obj_info;
 
@@ -425,12 +434,14 @@ Int32 SNWPhysics::GetNearbyBlockCenter(SNWObjectInfo* info, SNPhysicsNearbyBlock
 		info->Pos.Y - Space->GetBasePos()->Y,
 		info->Pos.Z - Space->GetBasePos()->Z
 	};
-	Float32 from_x = pos.X + SNGroundBlockSize / 2.0f - ((SNWObjectchip::Data[info->Code].SizeH) / 2.0f);
-	Float32 to_x = pos.X + SNGroundBlockSize / 2.0f + ((SNWObjectchip::Data[info->Code].SizeH) / 2.0f);
-	Float32 from_y = pos.Y + SNGroundBlockSize / 2.0f - ((SNWObjectchip::Data[info->Code].SizeH) / 2.0f);
-	Float32 to_y = pos.Y + SNGroundBlockSize / 2.0f + ((SNWObjectchip::Data[info->Code].SizeH) / 2.0f);
+	Float32 size_h = SNWObjectchip::Data[info->Code].SizeH - SNCollisionAjudst;
+	Float32 size_v = SNWObjectchip::Data[info->Code].SizeV - SNCollisionAjudst;
+	Float32 from_x = pos.X + SNGroundBlockSize / 2.0f - (size_h / 2.0f);
+	Float32 to_x = pos.X + SNGroundBlockSize / 2.0f + (size_h / 2.0f);
+	Float32 from_y = pos.Y + SNGroundBlockSize / 2.0f - (size_h / 2.0f);
+	Float32 to_y = pos.Y + SNGroundBlockSize / 2.0f + (size_h / 2.0f);
 	Float32 from_z = pos.Z;
-	Float32 to_z = pos.Z + (SNWObjectchip::Data[info->Code].SizeV);
+	Float32 to_z = pos.Z + size_v;
 
 	return GetNearbyBlockFace(info, blocklist, from_x, to_x, from_y, to_y, from_z, to_z);
 }
@@ -444,14 +455,16 @@ Int32 SNWPhysics::GetNearbyBlockFloor(SNWObjectInfo* info, SNPhysicsNearbyBlockI
 		info->Pos.Y - Space->GetBasePos()->Y,
 		info->Pos.Z - Space->GetBasePos()->Z
 	};
-	Float32 from_x = pos.X + SNGroundBlockSize / 2.0f - ((SNWObjectchip::Data[info->Code].SizeH)  / 2.0f);
-	Float32 to_x = pos.X + SNGroundBlockSize / 2.0f + ((SNWObjectchip::Data[info->Code].SizeH) / 2.0f);
-	Float32 from_y = pos.Y + SNGroundBlockSize / 2.0f - ((SNWObjectchip::Data[info->Code].SizeH) / 2.0f);
-	Float32 to_y = pos.Y + SNGroundBlockSize / 2.0f + ((SNWObjectchip::Data[info->Code].SizeH) / 2.0f);
+	Float32 size_h = SNWObjectchip::Data[info->Code].SizeH - SNCollisionAjudst;
+	Float32 size_v = SNWObjectchip::Data[info->Code].SizeV - SNCollisionAjudst;
+	Float32 from_x = pos.X + SNGroundBlockSize / 2.0f - (size_h / 2.0f);
+	Float32 to_x = pos.X + SNGroundBlockSize / 2.0f + (size_h / 2.0f);
+	Float32 from_y = pos.Y + SNGroundBlockSize / 2.0f - (size_h / 2.0f);
+	Float32 to_y = pos.Y + SNGroundBlockSize / 2.0f + (size_h / 2.0f);
 	Float32 from_z = pos.Z;
-	Float32 to_z = pos.Z + (SNWObjectchip::Data[info->Code].SizeV);
+	Float32 to_z = pos.Z + size_v;
 
-	return GetNearbyBlockFace(info, blocklist, from_x, to_x, from_y, to_y, from_z - SNRefPos, from_z - SNRefPos);
+	return GetNearbyBlockFace(info, blocklist, from_x, to_x, from_y, to_y, from_z - SNFloorRefPos, from_z - SNFloorRefPos);
 }
 
 
