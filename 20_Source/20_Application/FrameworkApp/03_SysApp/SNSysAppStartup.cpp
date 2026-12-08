@@ -5,6 +5,7 @@
 #include "SNGraphics.h"
 #include "SNSystem.h"
 #include "SNFixedString.h"
+#include "SNAudioVideo.h"
 
 // システムアプリ スタートアップ
 
@@ -45,12 +46,13 @@ Void SNSysAppStartup::OnInitialize()
 	txtLine3.Color = SNGUIDef::FontColor[SNGUIDef::FontColorSystem];
 
 	// 表示用シーケンサ設定
-	TimerSeqDisp.Initialize(this, SeqChDisp, 5);
+	TimerSeqDisp.Initialize(this, SeqChDisp, 6);
 	TimerSeqDisp.SetWait(0, SeqChDispPhaseTime);
 	TimerSeqDisp.SetWait(1, SeqChDispPhaseTime);
 	TimerSeqDisp.SetWait(2, SeqChDispPhaseTime);
 	TimerSeqDisp.SetWait(3, SeqChDispPhaseTime);
 	TimerSeqDisp.SetWait(4, SeqChDispResultTime);
+	TimerSeqDisp.SetWait(5, SeqChDispBlackTime);
 
 	// 
 	TimerSeqResLoad.Initialize(this, SeqChResLoad, 4);
@@ -112,11 +114,12 @@ Void SNSysAppStartup::OnCycle()
 			// 完了時
 			TransCode = SNTransitionCode0;
 			SNEvent::EventResult[SNEventResultSysAppStartup] = true;
+			SNEvent::EventResult[SNEventResultAppStartup] = true;
 		}
 	}
+
 	return;
 }
-
 
 
 SNPhaseResult SNSysAppStartup::PhaseStepFunc(Int32 ch, Int32 phase_idx, Int32 call_count)
@@ -155,14 +158,6 @@ SNPhaseResult SNSysAppStartup::SeqDisp(Int32 phase_idx, Int32 call_count)
 	case 2:
 		switch (call_count & 0x00000003)
 		{
-		case 0:
-			txtLine3.SetText(SNFixedString::Startup3_4);
-			// カウント3だけで遷移チェックする
-			if (!TimerSeqResLoad.IsProc())
-			{
-				ret = SNPhaseResultNext;
-			}
-			break;
 		case 1:
 			txtLine3.SetText(SNFixedString::Startup3_1);
 			break;
@@ -171,6 +166,14 @@ SNPhaseResult SNSysAppStartup::SeqDisp(Int32 phase_idx, Int32 call_count)
 			break;
 		case 3:
 			txtLine3.SetText(SNFixedString::Startup3_3);
+			break;
+		case 0:
+			txtLine3.SetText(SNFixedString::Startup3_4);
+			// カウント3だけで遷移チェックする
+			if (!TimerSeqResLoad.IsProc())
+			{
+				ret = SNPhaseResultNext;
+			}
 			break;
 		}
 		break;
@@ -208,7 +211,13 @@ SNPhaseResult SNSysAppStartup::SeqDisp(Int32 phase_idx, Int32 call_count)
 		else
 		{
 			ret = SNPhaseResultNext;
+
+			// 黒画
+			SNMute::SetMute(true, false);
 		}
+		break;
+	case 5:
+		ret = SNPhaseResultNext;
 		break;
 	}
 
@@ -231,11 +240,26 @@ SNPhaseResult SNSysAppStartup::SeqResLoad(Int32 phase_idx, Int32 call_count)
 		break;
 	
 	case 2:
+		// サウンドリソースロード
+		SNAudioVideo::LoadSoundResource();
 		ret = SNPhaseResultNext;
 		break;
 
 	case 3:
-		ret = SNPhaseResultNext;
+		if (SNAudioVideo::IsSoundResourceLoaded())
+		{
+			ret = SNPhaseResultNext;
+		}
+		else if (call_count > SeqChResLoadRetry)
+		{
+			// エラー時はアクセス権リリース
+			SNAudioVideo::UnloadSoundResource();
+			ret = SNPhaseResultError;
+		}
+		else
+		{
+			// 完了待ち
+		}
 		break;
 	}
 

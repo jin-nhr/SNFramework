@@ -360,9 +360,15 @@ Void SNWObjectBase::UpdateState()
 	{
 	case SNWObjectStateIdle:
 	case SNWObjectStateWalk:
-	case SNWObjectStateJump:
 		// —Ž‰º‘¬“x‚ ‚è‚È‚çFall
 		if (Info.Speed.Z < 0.0f)
+		{
+			SetState(SNWObjectStateFall);
+		}
+		break;
+	case SNWObjectStateJump:
+		// —Ž‰º‘¬“x‚ ‚è‚È‚çFall
+		if (Info.Speed.Z <= 0.0f)
 		{
 			SetState(SNWObjectStateFall);
 		}

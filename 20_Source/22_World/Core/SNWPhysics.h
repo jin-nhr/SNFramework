@@ -10,11 +10,10 @@
 class SNWPhysics
 {
 public:
-	static constexpr Float32 SNReversPos = 0.02f;
-	static constexpr Float32 SNFloorRefPos = 0.03f;
-	static constexpr Float32 SNCollisionAjudst = 0.0f;
-	static constexpr Float32 SNMaxSpeed = 0.900f;
-	static constexpr Float32 SNMinSpeed = 0.001f;
+	static constexpr Float32 SNFloorRefPos = 0.01f;
+	static constexpr Float32 SNCollisionAdjust = 0.01f;
+	static constexpr Float32 SNMaxSpeed = 0.90f;
+	static constexpr Float32 SNMinSpeed = 0.01f;
 	static constexpr Float32 SNGravityGain = 1.0f;
 	static constexpr Float32 SNGroundBlockSize = 1.0f;
 

@@ -258,12 +258,12 @@ Void SNWPhysics::UpdateObjectPos(SNWObjectInfo* info)
 			// ³•ûŒü
 			if (dx > 0)
 			{
-				obj_x.Pos.X = Space->GetBasePos()->X + to_x - SNReversPos;
+				obj_x.Pos.X = Space->GetBasePos()->X + to_x;
 			}
 			// •‰•ûŒü
 			else
 			{
-				obj_x.Pos.X = Space->GetBasePos()->X + from_x + SNReversPos;
+				obj_x.Pos.X = Space->GetBasePos()->X + from_x;
 			}
 
 			col = ColTest(&obj_x);
@@ -283,12 +283,12 @@ Void SNWPhysics::UpdateObjectPos(SNWObjectInfo* info)
 			// ³•ûŒü
 			if (dy > 0)
 			{
-				obj_y.Pos.Y = Space->GetBasePos()->Y + to_y - SNReversPos;
+				obj_y.Pos.Y = Space->GetBasePos()->Y + to_y;
 			}
 			// •‰•ûŒü
 			else
 			{
-				obj_y.Pos.Y = Space->GetBasePos()->Y + from_y + SNReversPos;
+				obj_y.Pos.Y = Space->GetBasePos()->Y + from_y;
 			}
 
 			col = ColTest(&obj_y);
@@ -326,12 +326,12 @@ Void SNWPhysics::UpdateObjectPos(SNWObjectInfo* info)
 			// ³•ûŒü
 			if (dz > 0)
 			{
-				obj_z.Pos.Z = Space->GetBasePos()->Z + to_z - SNReversPos;
+				obj_z.Pos.Z = Space->GetBasePos()->Z + to_z;
 			}
 			// •‰•ûŒü
 			else
 			{
-				obj_z.Pos.Z = Space->GetBasePos()->Z + from_z + SNReversPos;
+				obj_z.Pos.Z = Space->GetBasePos()->Z + from_z;
 			}
 			col = ColTest(&obj_z);
 			if (!col)
@@ -434,8 +434,8 @@ Int32 SNWPhysics::GetNearbyBlockCenter(SNWObjectInfo* info, SNPhysicsNearbyBlock
 		info->Pos.Y - Space->GetBasePos()->Y,
 		info->Pos.Z - Space->GetBasePos()->Z
 	};
-	Float32 size_h = SNWObjectchip::Data[info->Code].SizeH - SNCollisionAjudst;
-	Float32 size_v = SNWObjectchip::Data[info->Code].SizeV - SNCollisionAjudst;
+	Float32 size_h = SNWObjectchip::Data[info->Code].SizeH - SNCollisionAdjust;
+	Float32 size_v = SNWObjectchip::Data[info->Code].SizeV - SNCollisionAdjust;
 	Float32 from_x = pos.X + SNGroundBlockSize / 2.0f - (size_h / 2.0f);
 	Float32 to_x = pos.X + SNGroundBlockSize / 2.0f + (size_h / 2.0f);
 	Float32 from_y = pos.Y + SNGroundBlockSize / 2.0f - (size_h / 2.0f);
@@ -455,16 +455,16 @@ Int32 SNWPhysics::GetNearbyBlockFloor(SNWObjectInfo* info, SNPhysicsNearbyBlockI
 		info->Pos.Y - Space->GetBasePos()->Y,
 		info->Pos.Z - Space->GetBasePos()->Z
 	};
-	Float32 size_h = SNWObjectchip::Data[info->Code].SizeH - SNCollisionAjudst;
-	Float32 size_v = SNWObjectchip::Data[info->Code].SizeV - SNCollisionAjudst;
+	Float32 size_h = SNWObjectchip::Data[info->Code].SizeH - SNCollisionAdjust;
+	Float32 size_v = SNWObjectchip::Data[info->Code].SizeV - SNCollisionAdjust;
 	Float32 from_x = pos.X + SNGroundBlockSize / 2.0f - (size_h / 2.0f);
 	Float32 to_x = pos.X + SNGroundBlockSize / 2.0f + (size_h / 2.0f);
 	Float32 from_y = pos.Y + SNGroundBlockSize / 2.0f - (size_h / 2.0f);
 	Float32 to_y = pos.Y + SNGroundBlockSize / 2.0f + (size_h / 2.0f);
-	Float32 from_z = pos.Z;
+	Float32 from_z = pos.Z - SNFloorRefPos;
 	Float32 to_z = pos.Z + size_v;
 
-	return GetNearbyBlockFace(info, blocklist, from_x, to_x, from_y, to_y, from_z - SNFloorRefPos, from_z - SNFloorRefPos);
+	return GetNearbyBlockFace(info, blocklist, from_x, to_x, from_y, to_y, from_z, from_z);
 }
 
 

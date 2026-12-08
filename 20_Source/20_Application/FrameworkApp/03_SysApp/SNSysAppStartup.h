@@ -18,6 +18,7 @@ public:
 
 	static constexpr Int32 SeqChDispPhaseTime = 1000;
 	static constexpr Int32 SeqChDispResultTime = 3000;
+	static constexpr Int32 SeqChDispBlackTime = 500;
 
 	static constexpr Int32 SeqChResLoadTime = 3000;
 	static constexpr Int32 SeqChResLoadRetry = 3;

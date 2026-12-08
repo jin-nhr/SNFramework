@@ -12,8 +12,6 @@ enum SNGraphicsResID
 	SNGraphicsResTop = 0,
 
 	SNGraphicsResGUIAndWorld = SNGraphicsResTop,
-	SNGraphicsResStartLogo1,
-	SNGraphicsResStartLogo2,
 	SNGraphicsResAppTitle,
 
 	SNGraphicsResEnd = SNGraphicsResAppTitle,
@@ -30,8 +28,6 @@ public:
 		// -----------------------------------------------
 		// 起動リソース
 		(String)L"GraphicsResource.png",
-		(String)L"起動ロゴ1.png",
-		(String)L"起動ロゴ2.png",
 		(String)L"湖とお城.png",
 		// -----------------------------------------------
 	};
