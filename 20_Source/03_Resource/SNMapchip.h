@@ -124,7 +124,7 @@ public:
 	enum SNMapchipCode
 	{
 		SNMapchipBlank,
-		SNMapchipNum = 99
+		SNMapchipNum = 114
 	};
 
 	// マップチップデータ
@@ -229,6 +229,21 @@ public:
 {0x007D,0x007D,0x007D,0x007D,true,true,false,true,0.25f,0.90f,0.00f}, // 看板：武具雪
 {0x007E,0x007E,0x007E,0x007E,true,true,false,true,0.25f,0.90f,0.00f}, // 看板：酒場雪
 {0x007F,0x007F,0x007F,0x007F,true,true,false,true,0.25f,0.90f,0.00f}, // 看板：道具雪
+{0x0089,0x0089,0x0089,0x0089,true,true,false,true,0.30f,1.00f,0.00f}, // 鉱石
+{0x008A,0x008A,0x008A,0x008A,true,true,false,true,0.30f,1.00f,0.00f}, // 鉱石　鉄
+{0x008B,0x008B,0x008B,0x008B,true,true,false,true,0.30f,1.00f,0.00f}, // 鉱石　銅
+{0x008C,0x008C,0x008C,0x008C,true,true,false,true,0.30f,1.00f,0.00f}, // 鉱石　魔
+{0x008D,0x008D,0x008D,0x008D,true,true,false,true,0.30f,1.00f,0.00f}, // 鉱石　銀
+{0x008E,0x008E,0x008E,0x008E,true,true,false,true,0.30f,1.00f,0.00f}, // 鉱石　金
+{0x0099,0x0099,0x0099,0x0099,true,true,false,true,0.30f,1.00f,0.00f}, // ブロック　白
+{0x009A,0x009A,0x009A,0x009A,true,true,false,true,0.30f,1.00f,0.00f}, // ブロック　黒
+{0x009B,0x009B,0x009B,0x009B,true,true,false,true,0.30f,1.00f,0.00f}, // ブロック　赤
+{0x009C,0x009C,0x009C,0x009C,true,true,false,true,0.30f,1.00f,0.00f}, // ブロック　緑
+{0x009D,0x009D,0x009D,0x009D,true,true,false,true,0.30f,1.00f,0.00f}, // ブロック　青
+{0x009E,0x009E,0x009E,0x009E,true,true,false,true,0.30f,1.00f,0.00f}, // ブロック　黄
+{0x009F,0x009F,0x009F,0x009F,true,true,false,true,0.30f,1.00f,0.00f}, // ブロック　水
+{0x008F,0x008F,0x008F,0x008F,true,true,false,true,0.30f,1.00f,0.00f}, // ブロック　紫
+{0x00AF,0x00AF,0x00AF,0x00AF,true,true,false,true,0.30f,1.00f,0.00f}, // ブロック　茶
 
 	};
 		
