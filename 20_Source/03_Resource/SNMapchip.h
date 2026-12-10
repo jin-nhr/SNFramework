@@ -66,36 +66,44 @@ public:
 	static constexpr UInt16 SelectedCode = 0x0002;	// 選択
 	static constexpr UInt16 GridCode = 0x0003;		// グリッド
 	
-	
-	// 影ブロック
-	static constexpr UInt16 ShadowCode[SNWorldShadowDirNum] =
+
+	struct ChipInfo
 	{
-		0x0010, 
-		0x0011,
-		0x0012,
-		0x0013,
-		0x0014,
-		0x0015,
-		0x0016,
-		0x0017,
-		0x0018,
-		0x0019,
-		0x001A,
-		0x001B,
-		0x001C,
+		UInt16 Code;
+		UInt8 Alpha;
 	};
 
-	// 境界ブロック
-	static constexpr UInt16 BorderCode[SNWorldGroundBorderDirNum] =
+	// 影ブロック 
+	static constexpr ChipInfo ShadowCode[SNWorldShadowDirNum] =
 	{
-		0x0000,
-		0x0004,
-		0x0005,
-		0x0006,
-		0x0007,
-		0x0008,
-		0x0009,
-		0x000A,
+		{0x0010, 26},
+		{0x0011, 13},
+		{0x0010, 26},
+		{0x0011, 26},
+		{0x0010, 52},
+		{0x0011, 52},
+		{0x0010, 78},
+		{0x0011, 78},
+		{0x0012, 78},
+		{0x0013, 78},
+		{0x0014, 78},
+		{0x0015, 78},
+		{0x0016, 78},
+		{0x0017, 78},
+	};
+
+
+	// 境界ブロック
+	static constexpr ChipInfo BorderCode[SNWorldGroundBorderDirNum] =
+	{
+		{0x0000,   0},
+		{0x0004, 128},
+		{0x0005, 128},
+		{0x0006,  52},
+		{0x0007,  52},
+		{0x0008, 128},
+		{0x0009, 128},
+		{0x000A, 128},
 	};
 
 

@@ -44,6 +44,9 @@ public:
 		0,
 	};
 
+	static constexpr SNColor ObjectNormalColor = { 255, 255, 255, 255,};
+	static constexpr SNColor ObjectShadowColor = { 178, 178, 178, 255 };
+
 	static constexpr SNPoint MiniMapPos = { 816, 16 };
 	static constexpr Float32 MiniMapScale = 0.125f;
 
@@ -126,6 +129,8 @@ protected:
 	virtual Void DrawNearbyObjectShadow(SNWNearbyObject* obj, SNPoint* draw_base);
 
 	virtual Void DrawGround(SNWNearbyObject* obj, UInt16 code, SNPoint* draw_base);
+	virtual Void DrawGround(SNWNearbyObject* obj, UInt16 code, SNPoint* draw_base, UInt8 alpha);
+
 	virtual Void DrawActiveObject(SNWNearbyObject* obj, UInt16 code, SNWorldDir obj_dir, UInt8 act_state, UInt8 anm_step, SNPoint* draw_base);
 
 	// マップチップ描画座標計算

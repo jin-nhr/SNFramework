@@ -39,7 +39,11 @@ struct SNWObjectInfo
     SNWorldPos PhysicsAcc;              // ï®óùâ¡ë¨ìx
 
 	SNWorldPos Speed;			        // ë¨ìx
+
+    UInt64 Effect;                      // å¯â 
 };
+
+static constexpr UInt64 SNWObjectEffectShadow = 0x00000001;
 
 
 class SNWObjectBase

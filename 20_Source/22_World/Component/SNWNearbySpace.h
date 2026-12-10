@@ -44,7 +44,6 @@ struct SNWNearbyObject
 // - UInt64 Effect関連Bit
 enum SNWNearbyEffectGroundBit
 {
-	// グローバル光源による影
 	SNWNearbyEffectGroundBitGShadowBase  = 0x00000001,
 
 	// 他地形の投影
@@ -119,7 +118,7 @@ public:
 	virtual Void RegisterFocus(SNWorldPos* local_pos);
 
 	// 床面検索
-	virtual Void SearchFloorPos(SNWorldPos* center_pos, SNWorldPos* out_pos);
+	virtual Boolean SearchFloorPos(SNWorldPos* center_pos, SNWorldPos* out_pos);
 
 	// グローバルオブジェクトの影登録
 	virtual Void RegisterGObjectShadow(SNWObjectBase* obj, SNWorldPos* floor_pos);

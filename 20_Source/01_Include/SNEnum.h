@@ -702,7 +702,8 @@ enum SNWorldElevation
 // ‰e•ûŒü
 enum SNWorldShadowDir
 {
-    SNWorldShadowBase,
+    SNWorldShadowBase1,
+    SNWorldShadowBase2,
     SNWorldShadowLLow,
     SNWorldShadowRLow,
     SNWorldShadowLMid,

@@ -65,6 +65,7 @@ Void SNWObjectBase::InitObjectInfo()
 	info->Speed.X = 0;
 	info->Speed.Y = 0;
 	info->Speed.Z = 0;
+	info->Effect = 0;
 
 	return;
 }

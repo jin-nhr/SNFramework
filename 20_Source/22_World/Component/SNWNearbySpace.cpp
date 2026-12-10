@@ -219,8 +219,10 @@ Void SNWNearbySpace::RegisterFocus(SNWorldPos* glb_pos)
 }
 
 // 床面検索
-Void SNWNearbySpace::SearchFloorPos(SNWorldPos* center_pos, SNWorldPos* out_pos)
+Boolean SNWNearbySpace::SearchFloorPos(SNWorldPos* center_pos, SNWorldPos* out_pos)
 {
+	Boolean ret = false;
+
 	// 中心座標が乗っている床面を検索
 	Int32 x = SNMath::FloorToInt(center_pos->X - BasePos.X);
 	Int32 y = SNMath::FloorToInt(center_pos->Y - BasePos.Y);
@@ -239,6 +241,9 @@ Void SNWNearbySpace::SearchFloorPos(SNWorldPos* center_pos, SNWorldPos* out_pos)
 			out_pos->X = (Float32)x;
 			out_pos->Y = (Float32)y;
 			out_pos->Z = (Float32)z;
+
+			ret = true;
+
 			break;
 		}
 
@@ -257,7 +262,7 @@ Void SNWNearbySpace::SearchFloorPos(SNWorldPos* center_pos, SNWorldPos* out_pos)
 		cnt++;
 	}
 
-	return;
+	return ret;
 }
 
 // グローバルオブジェクトの影登録

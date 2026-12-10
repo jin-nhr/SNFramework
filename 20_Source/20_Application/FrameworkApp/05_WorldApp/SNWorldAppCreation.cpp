@@ -408,7 +408,6 @@ Void SNWorldAppCreation::OnDraw()
 	UInt16 code_tmp;
 	SNRect src_rect;
 	Int32 cnt;
-	SNWorldShadowDir shadow_dir = SNWorldShadowBase;
 
 	SNWorldAppBase::OnDraw();
 
@@ -429,8 +428,11 @@ Void SNWorldAppCreation::OnDraw()
 	SNGraphicsDevice::DrawImage(&dst_rect, bmp, &src_rect, SNAlphaMax);
 
 	// 選択中ブロックに影を付加
-	SNMapchip::CodeToRect(SNMapchip::ShadowCode[shadow_dir], &src_rect);
-	SNGraphicsDevice::DrawImage(&dst_rect, bmp, &src_rect, SNAlphaMax);
+	SNMapchip::CodeToRect(SNMapchip::ShadowCode[SNWorldShadowBase1].Code, &src_rect);
+	SNGraphicsDevice::DrawImage(&dst_rect, bmp, &src_rect, SNMapchip::ShadowCode[SNWorldShadowBase1].Alpha);
+
+	SNMapchip::CodeToRect(SNMapchip::ShadowCode[SNWorldShadowBase2].Code, &src_rect);
+	SNGraphicsDevice::DrawImage(&dst_rect, bmp, &src_rect, SNMapchip::ShadowCode[SNWorldShadowBase2].Alpha);
 
 	// フォーカス描画
 	SNMapchip::CodeToRect(SNMapchip::FocusCode, &src_rect);
@@ -453,8 +455,10 @@ Void SNWorldAppCreation::OnDraw()
 		SNGraphicsDevice::DrawImage(&dst_tmp, bmp, &src_rect, SNAlphaMax);
 
 		// 選択中ブロックに影を付加
-		SNMapchip::CodeToRect(SNMapchip::ShadowCode[shadow_dir], &src_rect);
-		SNGraphicsDevice::DrawImage(&dst_tmp, bmp, &src_rect, SNAlphaMax);
+		SNMapchip::CodeToRect(SNMapchip::ShadowCode[SNWorldShadowBase1].Code, &src_rect);
+		SNGraphicsDevice::DrawImage(&dst_tmp, bmp, &src_rect, SNMapchip::ShadowCode[SNWorldShadowBase1].Alpha);
+		SNMapchip::CodeToRect(SNMapchip::ShadowCode[SNWorldShadowBase2].Code, &src_rect);
+		SNGraphicsDevice::DrawImage(&dst_tmp, bmp, &src_rect, SNMapchip::ShadowCode[SNWorldShadowBase2].Alpha);
 	}
 
 	dst_tmp = dst_rect;
@@ -473,8 +477,10 @@ Void SNWorldAppCreation::OnDraw()
 		SNGraphicsDevice::DrawImage(&dst_tmp, bmp, &src_rect, SNAlphaMax);
 
 		// 選択中ブロックに影を付加
-		SNMapchip::CodeToRect(SNMapchip::ShadowCode[shadow_dir], &src_rect);
-		SNGraphicsDevice::DrawImage(&dst_tmp, bmp, &src_rect, SNAlphaMax);
+		SNMapchip::CodeToRect(SNMapchip::ShadowCode[SNWorldShadowBase1].Code, &src_rect);
+		SNGraphicsDevice::DrawImage(&dst_tmp, bmp, &src_rect, SNMapchip::ShadowCode[SNWorldShadowBase1].Alpha);
+		SNMapchip::CodeToRect(SNMapchip::ShadowCode[SNWorldShadowBase2].Code, &src_rect);
+		SNGraphicsDevice::DrawImage(&dst_tmp, bmp, &src_rect, SNMapchip::ShadowCode[SNWorldShadowBase2].Alpha);
 	}
 
 	return;

@@ -2,7 +2,7 @@
 #include "SNSystemConfig.h"
 #include "SNWObjectChip.h"
 #include "SNWindowsAPI.h"
-
+#include "SNWorld.h"
 
 
 SNWGlobalObject::SNWGlobalObject()
@@ -119,6 +119,7 @@ Void SNWGlobalObject::InitFileData(SNWGlobalObjectFileData* obj_file)
 		info->Speed.X = 0;
 		info->Speed.Y = 0;
 		info->Speed.Z = 0;
+		info->Effect = 0;
 	}
 
 	return;
@@ -205,6 +206,8 @@ Void SNWGlobalObject::RegisterShadow(SNWNearbySpace* space)
 	SNWObjectInfo* obj_info;
 	SNWorldPos center_pos;
 	SNWorldPos floor_pos;
+	SNWNearbyObject* nearby_obj;
+	UInt64 mask = 0;
 
 	for (cnt = 0; cnt < SNWGlobalObjectNum; cnt++)
 	{
@@ -222,10 +225,30 @@ Void SNWGlobalObject::RegisterShadow(SNWNearbySpace* space)
 				center_pos.Z = obj_info->Pos.Z;
 
 				// 床面検索
-				space->SearchFloorPos(&center_pos, &floor_pos);
+				if (space->SearchFloorPos(&center_pos, &floor_pos))
+				{
+					// オブジェクト登録
+					space->RegisterGObjectShadow(&ObjectArray[cnt], &floor_pos);
 
-				// オブジェクト登録
-				space->RegisterGObjectShadow(&ObjectArray[cnt], &floor_pos);
+					nearby_obj = space->RefObjectG((Int32)floor_pos.X, (Int32)floor_pos.Y, (Int32)floor_pos.Z);
+
+
+					mask = SNWNearbyEffectGroundBitPShadowT |
+						SNWNearbyEffectGroundBitPShadowTUR |
+						SNWNearbyEffectGroundBitPShadowTBR |
+						SNWNearbyEffectGroundBitPShadowTBL |
+						SNWNearbyEffectGroundBitPShadowTUL;
+
+					if (nearby_obj->Effect[SNWorld::GetGlobalLight()] & mask)
+					{
+						// 自オブジェクトに影効果
+						obj_info->Effect |= SNWObjectEffectShadow;
+					}
+					else
+					{
+						obj_info->Effect &= (~SNWObjectEffectShadow);
+					}
+				}
 			}
 		}
 	}

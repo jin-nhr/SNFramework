@@ -219,7 +219,7 @@ Void SNGUIWorldView::DrawWrokSurface()
 	{
 		obj_ptr = (SNWNearbyObject*)it->UserData;
 
-		// 対象オブジェクトが
+		// 対象オブジェクトが範囲内
 		if ((SNSystemConfig::NearbySpaceOutRangeH < obj_ptr->Pos.X) &&
 			(obj_ptr->Pos.X < SNWNearbySpaceSizeX - SNSystemConfig::NearbySpaceOutRangeH) &&
 			(SNSystemConfig::NearbySpaceOutRangeH < obj_ptr->Pos.Y) &&
@@ -513,91 +513,91 @@ Void SNGUIWorldView::DrawNearbyObjectEffectGround(SNWNearbyObject* obj, SNPoint*
 
 	if ((effect_flg & SNWNearbyEffectGroundBitGShadowBase) != 0)
 	{
-		code = SNMapchip::ShadowCode[SNWorldShadowBase];
-		DrawGround(obj, code, draw_base);
+		code = SNMapchip::ShadowCode[SNWorldShadowBase1].Code;
+		DrawGround(obj, code, draw_base, SNMapchip::ShadowCode[SNWorldShadowBase1].Alpha);
+		code = SNMapchip::ShadowCode[SNWorldShadowBase2].Code;
+		DrawGround(obj, code, draw_base, SNMapchip::ShadowCode[SNWorldShadowBase2].Alpha);
 	}
 	if ((effect_flg & SNWNearbyEffectGroundBitGShadowLLow) != 0)
 	{
-		code = SNMapchip::ShadowCode[SNWorldShadowLLow];
-		DrawGround(obj, code, draw_base);
+		code = SNMapchip::ShadowCode[SNWorldShadowLLow].Code;
+		DrawGround(obj, code, draw_base, SNMapchip::ShadowCode[SNWorldShadowLLow].Alpha);
 	}
 	if ((effect_flg & SNWNearbyEffectGroundBitGShadowRLow) != 0)
 	{
-		code = SNMapchip::ShadowCode[SNWorldShadowRLow];
-		DrawGround(obj, code, draw_base);
+		code = SNMapchip::ShadowCode[SNWorldShadowRLow].Code;
+		DrawGround(obj, code, draw_base, SNMapchip::ShadowCode[SNWorldShadowRLow].Alpha);
 	}
 	if ((effect_flg & SNWNearbyEffectGroundBitGShadowLMid) != 0)
 	{
-		code = SNMapchip::ShadowCode[SNWorldShadowLMid];
-		DrawGround(obj, code, draw_base);
+		code = SNMapchip::ShadowCode[SNWorldShadowLMid].Code;
+		DrawGround(obj, code, draw_base, SNMapchip::ShadowCode[SNWorldShadowLMid].Alpha);
 	}
 	if ((effect_flg & SNWNearbyEffectGroundBitGShadowRMid) != 0)
 	{
-		code = SNMapchip::ShadowCode[SNWorldShadowRMid];
-		DrawGround(obj, code, draw_base);
+		code = SNMapchip::ShadowCode[SNWorldShadowRMid].Code;
+		DrawGround(obj, code, draw_base, SNMapchip::ShadowCode[SNWorldShadowRMid].Alpha);
 	}
 	if ((effect_flg & SNWNearbyEffectGroundBitGShadowLHigh) != 0)
 	{
-		code = SNMapchip::ShadowCode[SNWorldShadowLHigh];
-		DrawGround(obj, code, draw_base);
+		code = SNMapchip::ShadowCode[SNWorldShadowLHigh].Code;
+		DrawGround(obj, code, draw_base, SNMapchip::ShadowCode[SNWorldShadowLHigh].Alpha);
 	}
 	if ((effect_flg & SNWNearbyEffectGroundBitGShadowRHigh) != 0)
 	{
-		code = SNMapchip::ShadowCode[SNWorldShadowRHigh];
-		DrawGround(obj, code, draw_base);
+		code = SNMapchip::ShadowCode[SNWorldShadowRHigh].Code;
+		DrawGround(obj, code, draw_base, SNMapchip::ShadowCode[SNWorldShadowRHigh].Alpha);
 	}
-
-
 
 	//////////////////////////////////////////////////
 	// 境界
 	if ((effect_flg & SNWNearbyEffectGroundBitBorderU) != 0)
 	{
-		code = SNMapchip::BorderCode[SNWorldGroundBorderDirR];
-		DrawGround(obj, code, draw_base);
+		code = SNMapchip::BorderCode[SNWorldGroundBorderDirR].Code;
+		DrawGround(obj, code, draw_base, SNMapchip::BorderCode[SNWorldGroundBorderDirR].Alpha);
 	}
 	if ((effect_flg & SNWNearbyEffectGroundBitBorderL) != 0)
 	{
-		code = SNMapchip::BorderCode[SNWorldGroundBorderDirL];
-		DrawGround(obj, code, draw_base);
+		code = SNMapchip::BorderCode[SNWorldGroundBorderDirL].Code;
+		DrawGround(obj, code, draw_base, SNMapchip::BorderCode[SNWorldGroundBorderDirL].Alpha);
 	}
 
 	if ((effect_flg & SNWNearbyEffectGroundBitBorderR) != 0)
 	{
-		code = SNMapchip::BorderCode[SNWorldGroundBorderDirRB];
-		DrawGround(obj, code, draw_base);
+		code = SNMapchip::BorderCode[SNWorldGroundBorderDirRB].Code;
+		DrawGround(obj, code, draw_base, SNMapchip::BorderCode[SNWorldGroundBorderDirRB].Alpha);
 	}
 
 	if ((effect_flg & SNWNearbyEffectGroundBitBorderB) != 0)
 	{
-		code = SNMapchip::BorderCode[SNWorldGroundBorderDirLB];
-		DrawGround(obj, code, draw_base);
+		code = SNMapchip::BorderCode[SNWorldGroundBorderDirLB].Code;
+		DrawGround(obj, code, draw_base, SNMapchip::BorderCode[SNWorldGroundBorderDirLB].Alpha);
 	}
 
 	if ((effect_flg & SNWNearbyEffectGroundBitBorderSideR) != 0)
 	{
-		code = SNMapchip::BorderCode[SNWorldGroundBorderSideR];
-		DrawGround(obj, code, draw_base);
+		code = SNMapchip::BorderCode[SNWorldGroundBorderSideR].Code;
+		DrawGround(obj, code, draw_base, SNMapchip::BorderCode[SNWorldGroundBorderSideR].Alpha);
 	}
 
 	if ((effect_flg & SNWNearbyEffectGroundBitBorderSideL) != 0)
 	{
-		code = SNMapchip::BorderCode[SNWorldGroundBorderSideL];
-		DrawGround(obj, code, draw_base);
+		code = SNMapchip::BorderCode[SNWorldGroundBorderSideL].Code;
+		DrawGround(obj, code, draw_base, SNMapchip::BorderCode[SNWorldGroundBorderSideL].Alpha);
 	}
 
 	if ((effect_flg & SNWNearbyEffectGroundBitBorderBottom) != 0)
 	{
-		code = SNMapchip::BorderCode[SNWorldGroundBorderBottom];
-		DrawGround(obj, code, draw_base);
+		code = SNMapchip::BorderCode[SNWorldGroundBorderBottom].Code;
+		DrawGround(obj, code, draw_base, SNMapchip::BorderCode[SNWorldGroundBorderBottom].Alpha);
 	}
 
 	//////////////////////////////////////////////////
 	// 上面の影
 	if ((effect_flg & SNWNearbyEffectGroundBitPShadowT) != 0)
 	{
-		code = SNMapchip::ShadowCode[SNWorldShadowTop];
-		DrawGround(obj, code, draw_base);
+		code = SNMapchip::ShadowCode[SNWorldShadowTop].Code;
+		DrawGround(obj, code, draw_base, SNMapchip::ShadowCode[SNWorldShadowTop].Alpha);
 	}
 
 	else
@@ -606,26 +606,26 @@ Void SNGUIWorldView::DrawNearbyObjectEffectGround(SNWNearbyObject* obj, SNPoint*
 
 		if ((effect_flg & SNWNearbyEffectGroundBitPShadowTUL) != 0)
 		{
-			code = SNMapchip::ShadowCode[SNWorldShadowTUL];
-			DrawGround(obj, code, draw_base);
+			code = SNMapchip::ShadowCode[SNWorldShadowTUL].Code;
+			DrawGround(obj, code, draw_base, SNMapchip::ShadowCode[SNWorldShadowTUL].Alpha);
 		}
 
 		if ((effect_flg & SNWNearbyEffectGroundBitPShadowTUR) != 0)
 		{
-			code = SNMapchip::ShadowCode[SNWorldShadowTUR];
-			DrawGround(obj, code, draw_base);
+			code = SNMapchip::ShadowCode[SNWorldShadowTUR].Code;
+			DrawGround(obj, code, draw_base, SNMapchip::ShadowCode[SNWorldShadowTUR].Alpha);
 		}
 		
 		if ((effect_flg & SNWNearbyEffectGroundBitPShadowTBR) != 0)
 		{
-			code = SNMapchip::ShadowCode[SNWorldShadowTBR];
-			DrawGround(obj, code, draw_base);
+			code = SNMapchip::ShadowCode[SNWorldShadowTBR].Code;
+			DrawGround(obj, code, draw_base, SNMapchip::ShadowCode[SNWorldShadowTBR].Alpha);
 		}
 
 		if ((effect_flg & SNWNearbyEffectGroundBitPShadowTBL) != 0)
 		{
-			code = SNMapchip::ShadowCode[SNWorldShadowTBL];
-			DrawGround(obj, code, draw_base);
+			code = SNMapchip::ShadowCode[SNWorldShadowTBL].Code;
+			DrawGround(obj, code, draw_base, SNMapchip::ShadowCode[SNWorldShadowTBL].Alpha);
 		}
 	}
 
@@ -672,12 +672,23 @@ Void SNGUIWorldView::DrawNearbyObjectFocus(SNWNearbyObject* obj, SNPoint* draw_b
 // オブジェクトの影描画
 Void SNGUIWorldView::DrawNearbyObjectShadow(SNWNearbyObject* obj, SNPoint* draw_base)
 {
-	DrawGround(obj, SNMapchip::ShadowCode[(Int32)(intptr_t)obj->UserData], draw_base);
+	DrawGround(
+		obj, 
+		SNMapchip::ShadowCode[(Int32)(intptr_t)obj->UserData].Code, 
+		draw_base, 
+		SNMapchip::ShadowCode[(Int32)(intptr_t)obj->UserData].Alpha);
 
 	return;
 }
 
 Void SNGUIWorldView::DrawGround(SNWNearbyObject* obj, UInt16 code, SNPoint* draw_base)
+{
+	DrawGround(obj, code, draw_base, SNAlphaMax);
+
+	return;
+}
+
+Void SNGUIWorldView::DrawGround(SNWNearbyObject* obj, UInt16 code, SNPoint* draw_base, UInt8 alpha)
 {
 	SNPoint pos;
 	SNRect src_rect;
@@ -685,7 +696,7 @@ Void SNGUIWorldView::DrawGround(SNWNearbyObject* obj, UInt16 code, SNPoint* draw
 	Float32 a_gain = 0.0f;
 
 	// チップ側の矩形取得
-	SNMapchip::CodeToRect(code,&src_rect);
+	SNMapchip::CodeToRect(code, &src_rect);
 
 	// チップの描画先座標計算
 	CalcMapchipDrawPos(obj, draw_base, &pos);
@@ -703,7 +714,7 @@ Void SNGUIWorldView::DrawGround(SNWNearbyObject* obj, UInt16 code, SNPoint* draw
 		&dst_rect,
 		SNGraphicsResManager::GetResource(SNMapchip::MapchipResource),
 		&src_rect,
-		(UInt8)(SNAlphaMax * a_gain));
+		(UInt8)(alpha * a_gain));
 
 	return;
 }
@@ -719,6 +730,8 @@ Void SNGUIWorldView::DrawActiveObject(SNWNearbyObject* obj, UInt16 code, SNWorld
 	SNRect src_rect;
 	SNRect dst_rect;
 	Float32 a_gain = 0.0f;
+	SNWObjectInfo* obj_info = ((SNWObjectBase*)(intptr_t)obj->UserData)->RefInfo();
+	SNColor* color;
 
 	// 一番手前のセグメントを描画対象とする
 	if ((segment->X == size_h - 1) && (segment->Y == size_h - 1))
@@ -762,6 +775,16 @@ Void SNGUIWorldView::DrawActiveObject(SNWNearbyObject* obj, UInt16 code, SNWorld
 
 		}
 
+		// 影描画設定
+		if (obj_info->Effect & SNWObjectEffectShadow)
+		{
+			color = (SNColor*)&ObjectShadowColor;
+		}
+		else
+		{
+			color = (SNColor*)&ObjectNormalColor;
+		}
+
 		// 手前ブロック透過h判定
 		a_gain = JudgeFrontTransparent(obj, &dst_rect);
 
@@ -770,7 +793,8 @@ Void SNGUIWorldView::DrawActiveObject(SNWNearbyObject* obj, UInt16 code, SNWorld
 			&dst_rect,
 			SNGraphicsResManager::GetResource(SNWObjectchip::ObjectchipResource),
 			&src_rect,
-			(UInt8)(SNAlphaMax * a_gain));
+			(UInt8)(SNAlphaMax * a_gain),
+			color);
 	}
 
 	return;
