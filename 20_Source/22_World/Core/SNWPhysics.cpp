@@ -236,8 +236,8 @@ Void SNWPhysics::UpdateObjectPos(SNWObjectInfo* info)
 		{
 			obj_tmp = obj_info;
 
-			// ジャンプ中 or Fall中は除く
-			if ((obj_tmp.Speed.Z == 0) && (obj_tmp.State != SNWObjectStateJump) && (obj_tmp.State != SNWObjectStateFall))
+			// 歩行中のみ
+			if (obj_tmp.State == SNWObjectStateWalk)
 			{
 				obj_tmp.Pos.Z += 1;
 				col = ColTest(&obj_tmp);
@@ -397,6 +397,39 @@ Void SNWPhysics::UpdateObjectPos(SNWObjectInfo* info)
 			if (!col)
 			{
 				obj_info = obj_tmp;
+			}
+		}
+	}
+
+	// 移動先侵入OK時
+	else
+	{
+		// 段差下り判定
+		if (dz_abs < SNMinSpeed)
+		{
+			// 移動先に床がなく、1つ下に床があるかを判定する
+			obj_tmp = obj_info;
+
+			// 歩行中のみ
+			if (obj_tmp.State == SNWObjectStateWalk)
+			{
+				// 2段下に床があるかチェック
+				obj_tmp.Pos.Z -= 2;
+				col = ColTest(&obj_tmp);
+				if (col)
+				{
+					// 1段下が移動可能かチェック
+					obj_tmp.Pos.Z += 1;
+					col = ColTest(&obj_tmp);
+					if (!col)
+					{
+						obj_info = obj_tmp;
+					}
+					else
+					{
+						col = false;
+					}
+				}
 			}
 		}
 	}
