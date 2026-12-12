@@ -945,6 +945,7 @@ Boolean SNGUIWorldView::CompareDrawObject(Void* a, Void* b)
 	SNWNearbyObjectType at = a_obj->Type;
 	SNWNearbyObjectType bt = b_obj->Type;
 
+
 	if (a_obj->Dist2 > b_obj->Dist2)
 	{
 		ret = true;

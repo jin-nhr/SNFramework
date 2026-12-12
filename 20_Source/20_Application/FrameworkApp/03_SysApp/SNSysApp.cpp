@@ -6,7 +6,7 @@ SNSysApp::SNSysApp()
 	SetSceneNum(15);
 	// TransCode        0   1   2   3
 	SetScene(&Startup,  1, -1, -1, -1);	// 0 スタートアップ
-	SetScene(&Title,    7, -1,  2,  3); // 1 オープニング
+	SetScene(&Title,    7, -1,  4,  3); // 1 オープニング
 	SetScene(&Title,    7, -1,  1,  3);	// 2 仮：ロード画面
 	SetScene(&PreClose, 1, -1, -1, -1); // 3 終了確認(オープニング)
 	SetScene(&Config,   1,  5,  6,  3);	// 4 システム設定(オープニング)

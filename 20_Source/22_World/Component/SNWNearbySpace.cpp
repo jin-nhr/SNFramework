@@ -2,6 +2,8 @@
 #include "SNWindowsAPI.h"
 #include "SNMath.h"
 #include "SNMapchip.h"
+#include "SNWorld.h"
+#include "SNWObjectchip.h"
 
 SNWNearbySpace::SNWNearbySpace()
 {
@@ -205,9 +207,9 @@ Void SNWNearbySpace::RegisterFocus(SNWorldPos* glb_pos)
 		obj_ptr->Segment.Z = 0;
 
 		// 距離計算
-		dx = SNJinView - (obj_ptr->Pos.X + obj_ptr->Size.X);
-		dy = SNJinView - (obj_ptr->Pos.Y + obj_ptr->Size.Y);
-		dz = SNJinView - (obj_ptr->Pos.Z + obj_ptr->Size.Z);
+		dx = SNJinViewH - (obj_ptr->Pos.X + obj_ptr->Size.X);
+		dy = SNJinViewH - (obj_ptr->Pos.Y + obj_ptr->Size.Y);
+		dz = SNJinViewV - (obj_ptr->Pos.Z + obj_ptr->Size.Z);
 
 		obj_ptr->Dist2 = dx * dx + dy * dy + dz * dz;
 
@@ -219,50 +221,69 @@ Void SNWNearbySpace::RegisterFocus(SNWorldPos* glb_pos)
 }
 
 // 床面検索
-Boolean SNWNearbySpace::SearchFloorPos(SNWorldPos* center_pos, SNWorldPos* out_pos)
+Boolean SNWNearbySpace::SearchFloorPos(SNWObjectInfo* obj_info, SNWorldPos* out_pos)
 {
-	Boolean ret = false;
-
-	// 中心座標が乗っている床面を検索
-	Int32 x = SNMath::FloorToInt(center_pos->X - BasePos.X);
-	Int32 y = SNMath::FloorToInt(center_pos->Y - BasePos.Y);
-	Int32 z = SNMath::FloorToInt(center_pos->Z - BasePos.Z) - 1;
-	SNWNearbySpaceCell* cell;
-//	SNWNearbyObject* obj_ptr;
-//	SNWObjectBase* base_ptr;
+	Boolean col = false;
+	SNWObjectInfo obj_tmp = *obj_info;
 	Int32 cnt = 0;
 
-	cell = RefSpace(x, y, z);
+	obj_tmp.Pos.Z = (Float32)SNMath::FloorToInt(obj_tmp.Pos.Z);
 
-	while (RefSpace(x, y, z) && (cnt < SNSystemConfig::GroundPShadowSearchRange))
+	while (cnt < SNSystemConfig::GroundPShadowSearchRange)
 	{
-		if (IsBlocked(x, y, z, SNWNearbyObjectTypeGround))
+		// 1段下を見る
+		obj_tmp.Pos.Z -= 1.0f;
+
+		col = SNWorld::RefPhysics()->ColTest(&obj_tmp);
+		if (col)
 		{
-			out_pos->X = (Float32)x;
-			out_pos->Y = (Float32)y;
-			out_pos->Z = (Float32)z;
-
-			ret = true;
-
+			*out_pos = obj_tmp.Pos;
 			break;
 		}
 
-		// オブジェクト検索の方法は別途検討が必要かも
-		else if (IsBlocked(x, y, z, SNWNearbyObjectTypeActiveObject))
-		{
-			//obj_ptr = RefObjectO(x, y, z);
-			//base_ptr = (SNWObjectBase*)obj_ptr->UserData;
-			//out_pos->X = (Float32)x;
-			//out_pos->Y = (Float32)y;
-			//out_pos->Z = (Float32)(z + SNWObjectchip::Data[base_ptr->GetCode()].SizeV);
-			//break;
-		}
-
-		z--;
 		cnt++;
 	}
 
-	return ret;
+	return col;
+}
+
+// 床面検索
+Boolean SNWNearbySpace::SearchCenterFloorPos(SNWorldPos* center_pos, SNWorldPos* out_pos)
+{
+	Boolean col = false;
+	SNWObjectInfo obj_tmp;
+	Int32 cnt = 0;
+
+	obj_tmp.Acceleration = { 0 };
+	obj_tmp.AnimationStep = 0;
+	obj_tmp.Code = SNWObjectchip::WObjectCodeDummy;
+	obj_tmp.Effect = 0;
+	obj_tmp.Enable = true;
+	obj_tmp.FrontDir = SNWorldDirN;
+	obj_tmp.Gravity = false;
+	obj_tmp.PhysicsAcc = { 0 };
+	obj_tmp.PrevState = SNWObjectStateIdle;
+	obj_tmp.Speed = { 0 };
+	obj_tmp.State = SNWObjectStateIdle;
+	obj_tmp.Visible = true;
+	obj_tmp.Pos.X = (Float32)SNMath::FloorToInt(center_pos->X);
+	obj_tmp.Pos.Y = (Float32)SNMath::FloorToInt(center_pos->Y);
+	obj_tmp.Pos.Z = (Float32)SNMath::FloorToInt(center_pos->Z) - 1;
+
+	while (cnt < SNSystemConfig::GroundPShadowSearchRange)
+	{
+		col = SNWorld::RefPhysics()->ColTest(&obj_tmp);
+		if (col)
+		{
+			*out_pos = obj_tmp.Pos;
+			break;
+		}
+
+		obj_tmp.Pos.Z -= 1;
+		cnt++;
+	}
+
+	return col;
 }
 
 // グローバルオブジェクトの影登録
@@ -294,7 +315,7 @@ Void SNWNearbySpace::RegisterGObjectShadow(SNWObjectBase* obj, SNWorldPos* floor
 		}
 		else
 		{
-			obj_ptr->Pos.Z = floor_pos->Z + 1;
+			obj_ptr->Pos.Z = floor_pos->Z + 1 - BasePos.Z;
 		}
 
 		obj_ptr->UserData = (Void*)SNWorldShadowObject1;
@@ -355,9 +376,9 @@ Void SNWNearbySpace::UpdateObjectDist2()
 		}
 
 		// 距離計算
-		dx = SNJinView - (ref_pos.X + obj_ptr->Size.X);
-		dy = SNJinView - (ref_pos.Y + obj_ptr->Size.Y);
-		dz = SNJinView - (ref_pos.Z + obj_ptr->Size.Z);
+		dx = SNJinViewH - (ref_pos.X + obj_ptr->Size.X);
+		dy = SNJinViewH - (ref_pos.Y + obj_ptr->Size.Y);
+		dz = SNJinViewV - (ref_pos.Z + obj_ptr->Size.Z);
 
 		obj_ptr->Dist2 = dx * dx + dy * dy + dz * dz;
 

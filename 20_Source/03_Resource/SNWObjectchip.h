@@ -49,6 +49,7 @@ public:
 
 	enum WObjectCode
 	{
+		WObjectCodeDummy,
 		WObjectCodeBone,
 		WObjectCodeSlime,
 		WObjectCodeBat,
@@ -58,6 +59,105 @@ public:
 
 	static constexpr WObjectChipData	Data[WObjectCodeNum] =
 	{
+		// Dummy
+		{
+			// Img offset
+			0, 0,
+
+			// img size
+			0, 0,
+
+			// center offset
+			0, 0,
+
+			// dir offset (c, n, ne, e, se, s, sw, w, nw)
+			0, 0, 0, 0, 0, 0, 0, 0, 0,
+
+			// Size
+			1, 1,
+
+			// Ability
+			// gravity, fly
+			false,       false,
+
+			// Animation
+			// Idle
+			false, 0,
+			0, 0,
+			0, 0,
+			0, 0,
+			0, 0,
+
+			// Walk
+			false, 0,
+			0, 0,
+			0, 0,
+			0, 0,
+			0, 0,
+
+			// Jump
+			false, 0,
+			0, 0,
+			0, 0,
+			0, 0,
+			0, 0,
+
+			// Attack
+			false, 0,
+			0, 0,
+			0, 0,
+			0, 0,
+			0, 0,
+
+			// Knockback
+			false, 0,
+			0, 0,
+			0, 0,
+			0, 0,
+			0, 0,
+
+			// Spell
+			false, 0,
+			0, 0,
+			0, 0,
+			0, 0,
+			0, 0,
+
+			// OtherAction
+			false, 0,
+			0, 0,
+			0, 0,
+			0, 0,
+			0, 0,
+
+			// Flying
+			false, 0,
+			0, 0,
+			0, 0,
+			0, 0,
+			0, 0,
+
+			// Fall
+			false, 0,
+			0, 0,
+			0, 0,
+			0, 0,
+			0, 0,
+
+			// Swimming
+			false, 0,
+			0, 0,
+			0, 0,
+			0, 0,
+			0, 0,
+
+			// Speed (blk/sec) Å¶ 1ÉtÉåÅ[ÉÄÇ≈ÇÃà⁄ìÆãóó£ÇÕ1blkè„å¿Ç∆Ç∑ÇÈ (60fpsÇ»ÇÁ16.6Ç≠ÇÁÇ¢)
+			0.0f,			// Walk
+			0.0f,			// Jump
+			0.0f,			// Flying
+			0.0f			// Swimming
+		},
+
 		// Bone
 		{
 			// Img offset

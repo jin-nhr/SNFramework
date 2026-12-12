@@ -316,6 +316,11 @@ Void SNWorld::SetWorldTimeAcc(Int32 acc)
 	return;
 }
 
+SNWPhysics* SNWorld::RefPhysics()
+{
+	return &Physics;
+}
+
 Void SNWorld::RegisterGroundEffect()
 {
 	UInt32 obj_num = (UInt32)NearbySpace.GetObjectNum();

@@ -45,8 +45,8 @@ Void SNWObjectBase::InitObjectInfo()
 
 	info = &Info;
 
-	info->Code = SNWObjectchip::WObjectCodeBone;
-	info->AnimationStep = 0;
+	info->Code = SNWObjectchip::WObjectCodeDummy;
+	info->AnimationStep = 0;	
 	info->Enable = false;
 	info->Visible = false;
 	info->Gravity = true;

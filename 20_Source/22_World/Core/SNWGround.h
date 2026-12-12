@@ -10,8 +10,8 @@
 // 地形メッシュ
 
 // ブロック最大数を定義
-// ブロックをしきめつめた面を3面(地面、天井、地下)分は表現できるようにしておく
-static constexpr UInt32 SNGroundBlockDataSize = SNWGroundMeshSizeX * SNWGroundMeshSizeY * 3;
+// とりあえず各X,Y座標に対して重ねられる数を考慮
+static constexpr UInt32 SNGroundBlockDataSize = SNWGroundMeshSizeX * SNWGroundMeshSizeY * 9;
 
 
 

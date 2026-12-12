@@ -61,6 +61,7 @@ Void SNWorldAppTest::OnEntry()
 	txtY.SetText((String)L"Y=%+06d");
 	txtZ.SetText((String)L"Z=%+06d");
 
+	SNWorld::GetPCObject()->RefInfo()->Code = SNWObjectchip::WObjectCodeBone;
 	SNWorld::GetPCObject()->SetEnable(true);
 	SNWorld::GetPCObject()->SetVisible(true);
 	SNWorld::Pause();

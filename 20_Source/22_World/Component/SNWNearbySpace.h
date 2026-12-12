@@ -118,7 +118,10 @@ public:
 	virtual Void RegisterFocus(SNWorldPos* local_pos);
 
 	// 床面検索
-	virtual Boolean SearchFloorPos(SNWorldPos* center_pos, SNWorldPos* out_pos);
+	virtual Boolean SearchFloorPos(SNWObjectInfo* obj, SNWorldPos* out_pos);
+
+	// 床面検索
+	virtual Boolean SearchCenterFloorPos(SNWorldPos* center_pos, SNWorldPos* out_pos);
 
 	// グローバルオブジェクトの影登録
 	virtual Void RegisterGObjectShadow(SNWObjectBase* obj, SNWorldPos* floor_pos);
@@ -166,7 +169,8 @@ public:
 
 
 private:
-	static constexpr Float32 SNJinView = 10000;	// 神視点距離
+	static constexpr Float32 SNJinViewH = 10000;	// 神視点距離
+	static constexpr Float32 SNJinViewV = 12000;	// 神視点距離
 	static constexpr Float32 SNShadowHeight = 1.0f;
 
 	UInt32 TimeStamp;

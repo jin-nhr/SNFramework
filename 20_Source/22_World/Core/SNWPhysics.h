@@ -58,6 +58,8 @@ public:
 	// グローバルオブジェクト設定
 	virtual Void SetGlobalObject(SNWGlobalObject* gobj);
 
+	virtual Boolean ColTest(SNWObjectInfo* obj);
+
 
 protected:
 	// オブジェクトの速度更新
@@ -65,8 +67,6 @@ protected:
 
 	// オブジェクトの座標更新
 	virtual Void UpdateObjectPos(SNWObjectInfo* info);
-
-	virtual Boolean ColTest(SNWObjectInfo* obj);
 
 	// オブジェクト重複ブロック取得
 	virtual Int32 GetNearbyBlockCenter(SNWObjectInfo* info, SNPhysicsNearbyBlockInfo* blocklist);

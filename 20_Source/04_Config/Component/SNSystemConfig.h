@@ -194,7 +194,7 @@ public:
 	static constexpr Int32 GroundAnimeInterval = 500;
 
 	// 影投影オブジェクトの検索範囲
-	static constexpr Int32 GroundPShadowSearchRange = 12;
+	static constexpr Int32 GroundPShadowSearchRange = 6;
 
 	// 光源オブジェクトの検索範囲
 	static constexpr Int32 GroundLightSearchRange = 6;

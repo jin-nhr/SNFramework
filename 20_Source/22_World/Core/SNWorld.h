@@ -173,6 +173,8 @@ public:
 	// ワールドタイムアクセラレーション
 	static Void SetWorldTimeAcc(Int32 acc);
 
+	static SNWPhysics* RefPhysics();
+
 protected:
 	static Void RegisterGroundEffect();
 

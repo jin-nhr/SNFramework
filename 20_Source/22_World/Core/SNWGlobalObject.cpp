@@ -3,6 +3,7 @@
 #include "SNWObjectChip.h"
 #include "SNWindowsAPI.h"
 #include "SNWorld.h"
+#include "SNMath.h"
 
 
 SNWGlobalObject::SNWGlobalObject()
@@ -219,34 +220,43 @@ Void SNWGlobalObject::RegisterShadow(SNWNearbySpace* space)
 			// 周辺空間内のオブジェクトかチェック
 			if (space->CollisionCellVSSpace(&obj_info->Pos))
 			{
+				// オブジェクトののっている床面を検索
+				if (space->SearchFloorPos(obj_info, &floor_pos))
+				{
+					// オブジェクト登録
+					space->RegisterGObjectShadow(&ObjectArray[cnt], &floor_pos);
+				}
+
 				// 左上低面の座標のため半コマずらす
 				center_pos.X = obj_info->Pos.X + 0.5f;
 				center_pos.Y = obj_info->Pos.Y + 0.5f;
 				center_pos.Z = obj_info->Pos.Z;
 
-				// 床面検索
-				if (space->SearchFloorPos(&center_pos, &floor_pos))
+				// オブジェクト中心の床面検索
+				if (space->SearchCenterFloorPos(&center_pos, &floor_pos))
 				{
-					// オブジェクト登録
-					space->RegisterGObjectShadow(&ObjectArray[cnt], &floor_pos);
+					nearby_obj = space->RefObjectG(
+						(Int32)(floor_pos.X - space->GetBasePos()->X),
+						(Int32)(floor_pos.Y - space->GetBasePos()->Y),
+						(Int32)(floor_pos.Z - space->GetBasePos()->Z));
 
-					nearby_obj = space->RefObjectG((Int32)floor_pos.X, (Int32)floor_pos.Y, (Int32)floor_pos.Z);
-
-
-					mask = SNWNearbyEffectGroundBitPShadowT |
-						SNWNearbyEffectGroundBitPShadowTUR |
-						SNWNearbyEffectGroundBitPShadowTBR |
-						SNWNearbyEffectGroundBitPShadowTBL |
-						SNWNearbyEffectGroundBitPShadowTUL;
-
-					if (nearby_obj->Effect[SNWorld::GetGlobalLight()] & mask)
+					if (nearby_obj != nullptr)
 					{
-						// 自オブジェクトに影効果
-						obj_info->Effect |= SNWObjectEffectShadow;
-					}
-					else
-					{
-						obj_info->Effect &= (~SNWObjectEffectShadow);
+						mask = SNWNearbyEffectGroundBitPShadowT |
+							SNWNearbyEffectGroundBitPShadowTUR |
+							SNWNearbyEffectGroundBitPShadowTBR |
+							SNWNearbyEffectGroundBitPShadowTBL |
+							SNWNearbyEffectGroundBitPShadowTUL;
+
+						if (nearby_obj->Effect[SNWorld::GetGlobalLight()] & mask)
+						{
+							// 自オブジェクトに影効果
+							obj_info->Effect |= SNWObjectEffectShadow;
+						}
+						else
+						{
+							obj_info->Effect &= (~SNWObjectEffectShadow);
+						}
 					}
 				}
 			}
