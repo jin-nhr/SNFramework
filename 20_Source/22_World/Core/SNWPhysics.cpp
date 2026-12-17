@@ -379,7 +379,7 @@ Void SNWPhysics::UpdateObjectPos(SNWObjectInfo* info)
 		}
 
 		// X, Y, ZŽ²ƒeƒXƒg
-		if (col && (dx_abs >= SNMinSpeed) && (dy >= SNMinSpeed) && (dz_abs >= SNMinSpeed))
+		if (col && (dx_abs >= SNMinSpeed) && (dy_abs >= SNMinSpeed) && (dz_abs >= SNMinSpeed))
 		{
 			obj_tmp = obj_info;
 

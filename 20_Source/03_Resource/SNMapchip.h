@@ -124,7 +124,7 @@ public:
 	enum SNMapchipCode
 	{
 		SNMapchipBlank,
-		SNMapchipNum = 114
+		SNMapchipNum = 115
 	};
 
 	// マップチップデータ
@@ -244,7 +244,7 @@ public:
 {0x009F,0x009F,0x009F,0x009F,true,true,false,true,0.30f,1.00f,0.00f}, // ブロック　水
 {0x008F,0x008F,0x008F,0x008F,true,true,false,true,0.30f,1.00f,0.00f}, // ブロック　紫
 {0x00AF,0x00AF,0x00AF,0x00AF,true,true,false,true,0.30f,1.00f,0.00f}, // ブロック　茶
-
+{0x00FF,0x00FF,0x00FF,0x00FF,true,true,false,false,0.30f,1.00f,0.00f }, // バリア
 	};
 		
 			
